@@ -107,9 +107,16 @@ const Block: React.FC<{ tl: ExplainTimeline; line: Line; next: number; f: number
   const push = 1.06 - 0.06 * interpolate(f, [line.start - 6, next], [0, 1], CLAMP);
   const start = ar ? 'right' : 'left';
   const shown = line.beats.filter((x) => f >= x.at - 2);
-  // the latest question and everything said since it stay big; older items shrink to a line each
+  // the latest question and the last two answers since it stay big; older items shrink to a line each, as the next
+  // question (or the answer two after them) lands
   let lastQ = -1;
   shown.forEach((x, i) => { if (x.kind === 'q') lastQ = i; });
+  const ans = shown.map((x, i) => (i > lastQ && x.kind === 'a' ? i : -1)).filter((i) => i >= 0);
+  const smallAt = (i: number): number | null => {
+    if (i < lastQ) return shown[lastQ].at;
+    const k = ans.indexOf(i);
+    return k >= 0 && k + 2 < ans.length ? shown[ans[k + 2]].at : null;
+  };
   return (
     <AbsoluteFill style={{ opacity: inP }}>
       <AbsoluteFill style={{ transform: `scale(${push})` }}>
@@ -130,9 +137,8 @@ const Block: React.FC<{ tl: ExplainTimeline; line: Line; next: number; f: number
         </div>
         <div style={{ marginTop: 34 }}>
           {shown.map((x, i) => {
-            const old = i < lastQ || (x.kind === 'q' && i < shown.length - 1 && shown.slice(i + 1).some((y) => y.kind === 'a') && i !== lastQ) ? 1 : 0;
-            const later = shown[i + 1];
-            const cp = old ? interpolate(f, [later ? later.at : 0, (later ? later.at : 0) + 9], [0, 1], { ...CLAMP, easing: ease }) : 0;
+            const sa = smallAt(i);
+            const cp = sa === null ? 0 : interpolate(f, [sa, sa + 9], [0, 1], { ...CLAMP, easing: ease });
             const p = interpolate(f - x.at, [-2, 6], [0, 1], { ...CLAMP, easing: out3 });
             const slam = interpolate(f - x.at, [-2, 8], [1.12, 1], { ...CLAMP, easing: outBack });
             if (x.kind === 'q') {

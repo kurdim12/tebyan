@@ -31,20 +31,21 @@ These are fine for a non-commercial competition demo. Before any commercial use,
 
 **Gemini voices.** Google Gemini 3.8 Flash TTS in Google AI Studio (preset voices, the team's own account, free in the UI):
 - **The films (v2):** the narration (Arlo) and the paramedic's radio call (Daro).
+- **The business model film «تبيان بتسع أسئلة» (Wed 2/12 night):** the narration (Arlo), one take per language; script and style in `film/assets/vo3/SCRIPT.md`. Its end note says the voice and the footage are AI-generated.
 - **The app, since Wed 2/12 night:** the four Arabic radio calls (Daro) and the hospital desk's Arabic reply (Arlo). The English calls and desk stay on Piper.
 - **The app's takes:** `tools/audio/takes/`. `python -I -X utf8 tools/audio/takes.py` splits them and checks every word with a blind transcript; `node tools/audio/build.js takes` puts them through the app's radio chain.
 - **On screen:** the voice chip («دارو · صوت مولّد (Gemini)») and the page note say the voices are AI-generated.
 
 ## Film music and sound effects
-- **Music (the films, the pitch intro and the canvas film):** "Epic Trailer" by The_Mountain, from Pixabay Music, under the Pixabay Content License: free use, commercial use included, no attribution required. The end card and the intro's end note credit it anyway. Source and the other candidates: `film/assets/music-candidates-v2/LICENSE.md`.
+- **Music (the films, the pitch intro, the canvas film and the narrated business model film):** "Epic Trailer" by The_Mountain, from Pixabay Music, under the Pixabay Content License: free use, commercial use included, no attribution required. The end card and the intro's end note credit it anyway. Source and the other candidates: `film/assets/music-candidates-v2/LICENSE.md`.
   - The first cut's score was synthesized by `film/scripts/music.py` (CC0); film v2 replaced it.
 - **Music in the business model film «الجولة»:** "Arabic Epic" by Alec_Koff, from Pixabay Music, under the Pixabay Content License (the same terms). Edited by `film/scripts/round.py` (a jump to the track's own ending) and credited in the film's end note. Source: `film/assets/music-candidates-v2/LICENSE.md` (candidate C).
 - **Sound effects in the films:** the numpy-generated set in `film/public/audio/sfx/` (whoosh, swish, press, pop, impact, chime, hit, tick), from the team's earlier films (First Kilo / Rawi), made in code, CC0.
 - **Footage in the pitch intro (teasers 1 and 2):** generated from the prompts in `film/assets/intro/VEO-PROMPTS.md`: clips A, B2 and D with Google Gemini video on the team's own account, clip C2 with Google Veo 3.1 Fast through OpenRouter on the team's own credit; labelled on screen as AI-generated («فيديو مولّد بالذكاء الاصطناعي»).
 - **Footage in the business model canvas film:** eight clips generated from the prompts in `film/assets/canvas/prompts/` with Google Veo 3.1 Fast (seven) and Veo 3.1 Lite (one, the server room) through OpenRouter on the team's own credit, plus the intro's clip D; labelled on screen as AI-generated. Details: `film/assets/canvas/SCRIPT.md`.
-  - «الجولة» reuses the same clips, as photo strips on its charts, labelled the same way. Details: `film/assets/round/SCRIPT.md`.
+  - «الجولة» (rejected) and the narrated business model film reuse the same clips, labelled the same way. Details: `film/assets/round/SCRIPT.md`, `film/assets/vo3/SCRIPT.md`.
 - **Sound effects in the pitch intro:** 19 recordings from Pixabay Sound Effects, under the Pixabay Content License, cut, layered and levelled by `film/scripts/intro.py` (the radio call's siren, cab, static and squelch included). Titles, authors and pages: `film/assets/sfx-pixabay/LICENSE.md`.
-  - The canvas film and «الجولة» reuse those cuts (`film/public/audio/intro-fx/`) and three swishes from the films' numpy set.
+  - The canvas film, «الجولة» and the narrated business model film reuse those cuts (`film/public/audio/intro-fx/`) and three swishes from the films' numpy set.
 
 ## Tools (build-time only, not shipped)
 - **Remotion 4.0.534:** the film edit, in `film/` with its own `package.json`, so the product keeps zero dependencies. Free for a small team under the Remotion license.

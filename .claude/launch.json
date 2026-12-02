@@ -4,8 +4,20 @@
     {
       "name": "tebyan-review",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["-e", "require('./src/server/main.js').start({ httpPort: 18080, mllpPort: 12575, dataDir: require('path').join(require('os').tmpdir(), 'tebyan-review') })"],
+      "runtimeArgs": [
+        "-e",
+        "require('./src/server/main.js').start({ httpPort: 18080, mllpPort: 12575, dataDir: require('path').join(require('os').tmpdir(), 'tebyan-review') })"
+      ],
       "port": 18080
+    },
+    {
+      "name": "tebyan-v7",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "require('C:/Users/User/Desktop/tebyan-v7/src/server/main.js').start({ httpPort: 18090, mllpPort: 12585, dataDir: require('path').join(require('os').tmpdir(), 'tebyan-v7-review') })"
+      ],
+      "port": 18090
     }
   ]
 }

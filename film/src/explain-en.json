@@ -152,7 +152,7 @@
      "text": "33% fewer extra shifts",
      "detail": null,
      "chips": [
-      "simulation, P50"
+      "simulation, P50"
      ]
     }
    ]
@@ -172,14 +172,14 @@
     {
      "at": 965,
      "kind": "a",
-     "text": "EHS: pilot → contract",
+     "text": "EHS: pilot → contract",
      "detail": null,
      "chips": []
     },
     {
      "at": 1039,
      "kind": "a",
-     "text": "Then private hospitals → the Gulf",
+     "text": "Then private hospitals → the Gulf",
      "detail": null,
      "chips": []
     }
@@ -242,7 +242,7 @@
     {
      "at": 1562,
      "kind": "a",
-     "text": "JOD 3 per bed per month",
+     "text": "JOD 3 per bed per month",
      "detail": null,
      "chips": [
       "proposed"
@@ -251,7 +251,7 @@
     {
      "at": 1659,
      "kind": "a",
-     "text": "A 200-bed hospital = JOD 7,200 a year",
+     "text": "A 200-bed hospital = JOD 7,200 a year",
      "detail": null,
      "chips": []
     },
@@ -279,7 +279,7 @@
     {
      "at": 1901,
      "kind": "a",
-     "text": "A forecasting engine → Hakeem over HL7",
+     "text": "A forecasting engine → Hakeem over HL7",
      "detail": null,
      "chips": []
     },
@@ -374,7 +374,7 @@
     {
      "at": 2616,
      "kind": "a",
-     "text": "About JOD 44,000 a year",
+     "text": "About JOD 44,000 a year",
      "detail": "a team of 3 + hosting and accounting",
      "chips": [
       "our plan"
@@ -383,7 +383,7 @@
     {
      "at": 2706,
      "kind": "a",
-     "text": "The pilot: JOD 15,000",
+     "text": "The pilot: JOD 15,000",
      "detail": "grant-funded",
      "chips": []
     }
@@ -457,10 +457,10 @@
   },
   {
    "head": "Gaps found while they can still be filled",
-   "sub": "33% fewer extra shifts (simulation, P50)"
+   "sub": "33% fewer extra shifts (simulation, P50)"
   },
   {
-   "head": "EHS: pilot → contract",
+   "head": "EHS: pilot → contract",
    "sub": "Then private hospitals direct, then the GCC"
   },
   {
@@ -468,7 +468,7 @@
    "sub": "Sealed targets: contract, or we stop and publish"
   },
   {
-   "head": "JOD 3 per bed per month",
+   "head": "JOD 3 per bed per month",
    "sub": "Break-even: about 7 hospitals (proposed)"
   },
   {
@@ -484,8 +484,8 @@
    "sub": "Targets · on Nursing Council standards"
   },
   {
-   "head": "About JOD 44,000 a year",
-   "sub": "Pilot: JOD 15,000 (grant)"
+   "head": "About JOD 44,000 a year",
+   "sub": "Pilot: JOD 15,000 (grant)"
   }
  ],
  "clips": [

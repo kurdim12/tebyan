@@ -787,3 +787,16 @@ The team said the v1 film's voice was dead and robotic, there was no music to fe
       - Build output, backups, rendered films, graded clips and unused media candidates are left out (`.gitignore`).
       - A secret scan of the committed files found no credentials.
     - **Also:** `docs/TECH_STACK.md` lists the stack, the models and the AI used (none at runtime). The hosted copy was redeployed at the user's word («Redeploy it») as version 724364b0; its console files match this PC's.
+
+138. **«الجولة»: the canvas as an ICU ward round (`Round-ar`, `Round-en`), made and rejected.**
+    - **The ask:** after «الكانفس الحي», «بدي اكثر وحدة تكون فكرة يعني اول مرة حد بيشرحها زي هيك طريقة او حد يعملها اصلا» and «بدي الفيديو يكون لحالو».
+    - **What it was:** 71 s, no voice, music C («Arabic Epic»), a light architect's floor plan of a ward whose nine beds were the canvas's blocks, a chart per bed with the PDF's answers and qualifier chips, folding into the PDF's canvas on the drop. Kept as `film/scripts/round.py`, `film/src/Round.tsx`, `film/assets/round/SCRIPT.md` and the films in `backups/film-round-rejected/` (moved out of `dist/video`, so the USB zip leaves them out).
+    - **The verdict:** «شو الخرا هدا», then "all of it the song no voice over the concept is trash also it didnt make anyone understand". The lesson: the user wants a film that explains, with a narrator and their music; novelty does not replace clarity.
+
+139. **The business model film, narrated: «تبيان بتسع أسئلة» (`Explain-ar`, `Explain-en`).**
+    - **The ask:** the verdict above. The user approved the narration script before it was recorded ("Yes, record it").
+    - **The voice:** Arlo (the films' narrator), Gemini 3.8 Flash TTS in Google AI Studio (free in the UI), one take per language (101 s ar, 96 s en), with a clear-but-energetic style prompt; every number heard right in a blind transcript (faster-whisper large-v3). Script and style: `film/assets/vo3/SCRIPT.md`.
+    - **What it is:** 108 s (ar) / 102 s (en). An opening (what Tebyan does, the empty canvas of nine numbered cells), then one block per line: its AI shot (the canvas film's clips, labelled), the narrator's question, and each key phrase on screen as he says it (the times are the transcript's word times), with the PDF's qualifiers as pills and a small canvas in the corner that lights the current block. The close: the whole canvas with every answer, the PDF's title line phrase by phrase, and «هاد تبيان!» with the logo.
+    - **The music:** A («Epic Trailer»), 10 dB under the voice; the narration leaves the track its breath after the relationships block, and the drop lands on «قدّيش السعر؟»; a dead stop a beat and a half after «تبيان».
+    - **Build:** `film/scripts/explain.py` (anchors matched against the transcript, mixed sound), `film/src/Explain.tsx`; renders to `dist/video/tebyan-bmc-<lang>.mp4`.
+    - **Unchanged:** the product, the other films, the lock.

@@ -13,6 +13,9 @@ import canvasEn from './canvas-en.json';
 import { Round, type RoundTimeline } from './Round';
 import roundAr from './round-ar.json';
 import roundEn from './round-en.json';
+import { Explain, type ExplainTimeline } from './Explain';
+import explainAr from './explain-ar.json';
+import explainEn from './explain-en.json';
 
 // Four films (night build §9.3): Arabic and English, each with narration and without (for a live voice-over).
 export const RemotionRoot: React.FC = () => (
@@ -67,6 +70,19 @@ export const RemotionRoot: React.FC = () => (
         width={1920}
         height={1080}
         defaultProps={{ tl: tl as unknown as RoundTimeline }}
+      />
+    ))}
+    {/* «تبيان بتسع أسئلة»: the business model canvas, narrated by Arlo (film/scripts/explain.py) */}
+    {([['ar', explainAr], ['en', explainEn]] as const).map(([lang, tl]) => (
+      <Composition
+        key={'explain-' + lang}
+        id={'Explain-' + lang}
+        component={Explain}
+        durationInFrames={(tl as unknown as ExplainTimeline).total}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ tl: tl as unknown as ExplainTimeline }}
       />
     ))}
   </>

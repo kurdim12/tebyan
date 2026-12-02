@@ -1,6 +1,6 @@
 Tebyan · test report · تقرير الاختبارات
-build 20261202-2348-roles
-at 2026-12-02T23:48:26+03:00
+build 20261203-0034-pre-v7
+at 2026-12-03T00:34:48+03:00
 tests 186 · pass 186 · fail 0
 
 ok 1 - 12 API hygiene: unknown fields, no identity keys, mode, headers, traversal
@@ -197,4 +197,4 @@ ok 186 - night A: docs/SYSTEM.md is generated from the same files
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 4478.145
+# duration_ms 5102.1594

@@ -300,6 +300,19 @@ def build(lang):
         'blocks': T['blocks'], 'icons': ICONS, 'cards': [None] + [{'head': h, 'sub': s} for h, s in T['cards'][1:]], 'clips': clips,
         'name': T['name'], 'label': T['label'], 'ai': T['ai'], 'note': T['note'],
     }
+    # no line break inside «(محاكاة، P50)», between an amount and its currency, or across an arrow
+    def keep(s):
+        if not isinstance(s, str):
+            return s
+        nb = chr(0xA0)
+        s = s.replace(chr(0x60C) + ' P50', chr(0x60C) + nb + 'P50').replace(', P50', ',' + nb + 'P50')
+        s = re.sub(r'JOD (\d)', lambda m: 'JOD' + nb + m.group(1), s)
+        s = re.sub(r'(\d[\d,]*) (دينار|دنانير)', lambda m: m.group(1) + nb + m.group(2), s)
+        return re.sub(r' (→|←) ', lambda m: nb + m.group(1) + nb, s)
+    for ln in tl['lines']:
+        for x in ln['beats']:
+            x['text'], x['detail'], x['chips'] = keep(x['text']), keep(x['detail']), [keep(c) for c in x['chips']]
+    tl['cards'] = [c and {'head': keep(c['head']), 'sub': keep(c['sub'])} for c in tl['cards']]
     (FILM / 'src' / f'explain-{lang}.json').write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding='utf-8')
     print(lang, f'voice {LEAD:.2f}-{voice_end:.2f} s, drop {drop_film:.2f} s (track from {off:.2f} s), stop {stop:.2f} s, total {total_s:.2f} s')
     for ln in tl['lines']:

@@ -114,6 +114,17 @@ You said the UI, the UX and the roles were not arranged. I reviewed all six role
 - **Hosted link:** redeployed with the new UI (version 724364b0); its files match this PC byte for byte.
 - **Decision:** 137.
 
+## Business model film, narrated: «تبيان بتسع أسئلة» (Thu 3/12, about 00:15)
+You turned down «الجولة» (no voice, the music, the concept, and nobody would understand it), so this one explains. Arlo, the films' narrator, asks each block's question and answers it in plain Jordanian Arabic, on the script you approved.
+- **On screen:** each block's shot, the narrator's question, and every key phrase as he says it, with the PDF's qualifiers as pills (مقترح، محاكاة، مستهدف، خطتنا، بيانات 2024، مجرّب). A small canvas in the corner lights the current block.
+- **Opening:** what Tebyan does (beds and nurses per shift), over the empty canvas of nine numbered cells.
+- **Close:** the whole canvas with every answer, the PDF's title line phrase by phrase, then «هاد تبيان!» with the logo.
+- **Music:** «Epic Trailer» (the films' music), under the voice. It drops on «قدّيش السعر؟».
+- **Files:** `dist/video/tebyan-bmc-ar.mp4` (107.7 s, 73.9 MB) and `dist/video/tebyan-bmc-en.mp4` (102.4 s, 71.6 MB). Both are −14 LUFS, true peak −2.4 / −2.1 dBTP, with no black frames. Phone copies (720p, about 25 MB each) were sent to you.
+- **USB:** both films are in the rebuilt `Desktop\tebyan-usb.zip` (433.4 MB; SHA-256 d1f409c0… matches `dist/tebyan-usb.zip`). Backup `backups/0014-bmc.zip`, 186 of 186 tests, lock unchanged.
+- **«الجولة»** is kept out of the USB zip, in `backups/film-round-rejected/`.
+- **Script, style and rebuild:** `film/assets/vo3/SCRIPT.md`; decisions 138–139.
+
 ## Still open
 - `Desktop\tebyan-fallback.mp4` is the screen recording from before the restyles. Either re-record it, or play `dist/video/tebyan-film-ar-novo.mp4` as the fallback.
 - `/video` has not been tried on an iPhone.

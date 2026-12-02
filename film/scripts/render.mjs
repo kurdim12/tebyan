@@ -17,7 +17,8 @@ const MASTER_ONLY = process.argv.includes('--master-only');
 const picked = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const ids = picked.length ? picked : ['Film-ar', 'Film-ar-novo', 'Film-en', 'Film-en-novo'];
 const name = (id) => (id.startsWith('Intro-') ? 'tebyan-intro-' + id.slice(6) : id.startsWith('Canvas-') ? 'tebyan-canvas-' + id.slice(7)
-  : id.startsWith('Round-') ? 'tebyan-round-' + id.slice(6) : 'tebyan-film-' + id.replace(/^Film-/, '')) + '.mp4';
+  : id.startsWith('Round-') ? 'tebyan-round-' + id.slice(6) : id.startsWith('Explain-') ? 'tebyan-bmc-' + id.slice(8)
+  : 'tebyan-film-' + id.replace(/^Film-/, '')) + '.mp4';
 fs.mkdirSync(path.join(FILM, 'out'), { recursive: true });
 fs.mkdirSync(DIST, { recursive: true });
 
@@ -56,7 +57,7 @@ for (const id of ids) {
   const out = path.join(DIST, name(id));
   // the AAC encode can overshoot the limiter (the English -novo film measured -0.9 dBTP at TP -1.5): master again
   // with the limiter lower until the file measures -1 dBTP or lower
-  const pre = (id.startsWith('Intro-') || id.startsWith('Canvas-') || id.startsWith('Round-')) ?'alimiter=limit=0.56:attack=5:release=80:level=false:latency=true,' : '';
+  const pre = (id.startsWith('Intro-') || id.startsWith('Canvas-') || id.startsWith('Round-') || id.startsWith('Explain-')) ?'alimiter=limit=0.56:attack=5:release=80:level=false:latency=true,' : '';
   let tp = -1.5, m = master(raw, out, tp, pre), peak = truePeak(out);
   while (!(peak <= -1.0) && tp > -3.5) { tp = Math.round((tp - 0.7) * 10) / 10; m = master(raw, out, tp, pre); peak = truePeak(out); }
   console.log(id, '->', path.relative(path.resolve(FILM, '..'), out), (fs.statSync(out).size / 1e6).toFixed(1) + ' MB', 'raw loudness ' + m.input_i + ' LUFS', 'true peak ' + peak + ' dBTP (limiter ' + tp + ')',
