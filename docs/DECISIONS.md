@@ -788,7 +788,7 @@ The team said the v1 film's voice was dead and robotic, there was no music to fe
       - A secret scan of the committed files found no credentials.
     - **Also:** `docs/TECH_STACK.md` lists the stack, the models and the AI used (none at runtime). The hosted copy was redeployed at the user's word («Redeploy it») as version 724364b0; its console files match this PC's.
 
-138. **The v7 screens, on a preview only: «نداء جديد», «الليلة», «ماذا لو», «الشبكة» (Thu 3/12, after midnight).**
+140. **The v7 screens, on a preview only: «نداء جديد», «الليلة», «ماذا لو», «الشبكة» (Thu 3/12, after midnight).**
     - **The ask:** the team's nine notes for the v7 design pack (`tebyan_ui_v7_for_kurdi.zip`). The zip itself never reached this PC, so the four v7 mock-ups (WhatsApp images, Wed 23:53) were the design.
     - **Where:**
       - branch `ui-v7`, in a git worktree (`Desktop\tebyan-v7`);
