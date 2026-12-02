@@ -91,7 +91,7 @@ test('14 staffing requests: request, duplicate, approve, decline, reset, log', a
       assert.equal(rec.actor, 'unauthenticated (SIMULATION)');
     });
 
-    // reset clears, numbering continues
+    // reset clears, numbering starts again at R001
     await http(port, 'POST', '/reset', {});
     await http(port, 'POST', '/prealert', CALL);
     s = await state();
@@ -100,7 +100,7 @@ test('14 staffing requests: request, duplicate, approve, decline, reset, log', a
     assert.equal(tonightOf(s).roster_extra, 0);
     r = await http(port, 'POST', '/requests', { shift_key: KEY, extra: 1 });
     assert.equal(r.status, 201);
-    assert.ok(Number(r.json.request.id.slice(1)) > Number(id2.slice(1)));
+    assert.equal(r.json.request.id, 'R001');
   } finally {
     await srv.close();
   }

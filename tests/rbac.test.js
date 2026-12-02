@@ -104,7 +104,7 @@ test('§8: two simulations in one process never see each other (as two Durable O
   } finally { await a.close(); await b.close(); }
 });
 
-test('§2: the stage path twice, each after a reset in its own session, matches the lock with a new signal ID', async () => {
+test('§2: the stage path twice, each after a reset in its own session, matches the lock, each call S001 again', async () => {
   const srv = await startServer();
   try {
     const p = srv.httpPort, ids = [];
@@ -122,6 +122,6 @@ test('§2: the stage path twice, each after a reset in its own session, matches 
       });
       assert.equal(st.forecast.shifts[1].p_short, 31.1);
     }
-    assert.notEqual(ids[0], ids[1]);
+    assert.deepEqual(ids, ['S001', 'S001'], '/reset restarts the numbering');
   } finally { await srv.close(); }
 });

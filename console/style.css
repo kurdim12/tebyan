@@ -470,6 +470,9 @@ bdi.ltr { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
 .gate { min-height: 100vh; display: flex; flex-direction: column; background: var(--canvas); }
 .gate-top { min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 var(--sp-4); background: var(--petrol); color: var(--white); }
 .gate-top .grow { flex: 1 1 auto; }
+.gate-top .hd-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px; border: 1px solid var(--on-petrol); border-radius: 6px; background: transparent; color: var(--white); font: inherit; font-weight: 600; cursor: pointer; }
+.gate-top .hd-btn:hover { border-color: var(--white); }
+.gate-top .hd-btn:focus-visible { outline: 2px solid var(--teal); }
 /* the signature (fix plan §3): the teal and orange double line, on the sign-in page only */
 .gate-band { display: flex; flex-direction: column; }
 .gate-band i { display: block; height: 4px; }

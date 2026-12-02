@@ -1,7 +1,7 @@
 Tebyan · test report · تقرير الاختبارات
-build 20261202-2348-roles
-at 2026-12-02T23:48:26+03:00
-tests 186 · pass 186 · fail 0
+build 20261203-0033-v7-preview
+at 2026-12-03T00:33:37+03:00
+tests 187 · pass 187 · fail 0
 
 ok 1 - 12 API hygiene: unknown fields, no identity keys, mode, headers, traversal
 ok 2 - 1 calendar: 9 shifts, first Thu 15:00, tonight Thu 23:00, last Sun 29/11 07:00
@@ -179,22 +179,23 @@ ok 173 - §3.4: every protected endpoint answers each role exactly as config/rba
 ok 174 - §3.4: signed out is refused; the reason follows the session language
 ok 175 - §8: the session cookie is HttpOnly, SameSite=Lax, 2 hours idle; it holds the role and the language
 ok 176 - §8: two simulations in one process never see each other (as two Durable Objects sharing an isolate)
-ok 177 - §2: the stage path twice, each after a reset in its own session, matches the lock with a new signal ID
+ok 177 - §2: the stage path twice, each after a reset in its own session, matches the lock, each call S001 again
 ok 178 - 14 staffing requests: request, duplicate, approve, decline, reset, log
 ok 179 - 14 staffing requests: hygiene and feed cut
-ok 180 - 15 speed: 20 recomputes with the scripted call, p95 under 200 ms
-ok 181 - addendum 2: three stage runs in a row (/reset, preset call) each match tests/lock.json exactly
-ok 182 - night A: both dictionaries have exactly the same keys, and no value is empty
-ok 183 - fix plan §2.1: the access matrix is each role's workspace, cell by cell (work contract §3.4)
-ok 184 - night A: every role, section, page, act and endpoint is complete
-ok 185 - night A: plurals and placeholders work in both languages
-ok 186 - night A: docs/SYSTEM.md is generated from the same files
+ok 180 - reset restarts the ids: S001, R001, T001, and the same call counts again
+ok 181 - 15 speed: 20 recomputes with the scripted call, p95 under 200 ms
+ok 182 - addendum 2: three stage runs in a row (/reset, preset call) each match tests/lock.json exactly
+ok 183 - night A: both dictionaries have exactly the same keys, and no value is empty
+ok 184 - fix plan §2.1: the access matrix is each role's workspace, cell by cell (work contract §3.4)
+ok 185 - night A: every role, section, page, act and endpoint is complete
+ok 186 - night A: plurals and placeholders work in both languages
+ok 187 - night A: docs/SYSTEM.md is generated from the same files
 
-# tests 186
+# tests 187
 # suites 0
-# pass 186
+# pass 187
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 4478.145
+# duration_ms 5200.9847

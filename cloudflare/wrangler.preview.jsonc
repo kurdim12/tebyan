@@ -1,0 +1,18 @@
+{
+  // Tebyan · v7 PREVIEW (Thu 3/12): the same Worker as wrangler.jsonc under another name, so the v7 screens get their
+  // own workers.dev URL and the live link (tebyan-haac) stays as it is. Deploy from this folder:
+  //   npx wrangler deploy -c wrangler.preview.jsonc
+  // (Workers with Durable Objects get no Cloudflare "preview URLs", hence a separate Worker.)
+  "name": "tebyan-haac-preview",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "../console", "binding": "ASSETS", "run_worker_first": true },
+  "durable_objects": { "bindings": [{ "name": "SIM", "class_name": "TebyanSim" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TebyanSim"] }],
+  "alias": { "fs": "./shims/fs.js", "net": "./shims/net.js", "http": "./shims/http.js" },
+  "define": { "__dirname": "\"/app/src/server\"" },
+  "observability": { "enabled": true }
+}

@@ -55,7 +55,7 @@ function createReceiver({ inboxPath, onResult, now = () => new Date(), clock = (
       noteId(kind, m);
     }
   }
-  const fd = fs.openSync(inboxPath, 'a');
+  let fd = fs.openSync(inboxPath, 'a');
 
   function handle(raw) {
     raw = String(raw);
@@ -113,8 +113,26 @@ function createReceiver({ inboxPath, onResult, now = () => new Date(), clock = (
     return msg.ack(m, true, at);
   }
 
+  // /reset: forget what was seen, archive the inbox next to itself (inbox-YYYYMMDD-HHMMSS.hl7) and start a fresh one,
+  // so a new S001 is counted, not taken for a duplicate, and a restart numbers from the fresh inbox.
+  function reset() {
+    seenControl.clear();
+    seenSlot.clear();
+    maxIds.S = 0; maxIds.L = 0; maxIds.C = 0;
+    try { fs.closeSync(fd); } catch (e) { /* already closed */ }
+    const d = now();
+    const p2 = (n) => String(n).padStart(2, '0');
+    const stamp = d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
+    const dir = path.dirname(inboxPath);
+    let archive = path.join(dir, 'inbox-' + stamp + '.hl7');
+    for (let i = 2; fs.existsSync(archive); i++) archive = path.join(dir, 'inbox-' + stamp + '-' + i + '.hl7');
+    try { if (fs.existsSync(inboxPath)) fs.renameSync(inboxPath, archive); } catch (e) { /* keep appending to the same file */ }
+    fd = fs.openSync(inboxPath, 'a');
+  }
+
   return {
     handle,
+    reset,
     maxSignalNumber: () => maxIds.S,
     maxNumber: (prefix) => maxIds[prefix] || 0,
     stats: () => Object.assign({}, st),

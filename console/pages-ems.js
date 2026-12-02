@@ -162,15 +162,14 @@
 
   V.page('ems-new', {
     build: function (main) {
-      h.pageHead(main, 'ems-new');
-      var x = { m: MEM, callBtns: [], langBtns: [], playing: false, pos: 0, ended: false, clock: 'page', raf: null, busy: false };
+      var hero = h.hero({ photo: 'img/v7/hero-ems.jpg', title: H().t('page.ems-new.name'), sub: H().t('em.v7.hero.sub') });
+      main.append(hero.root);
+      var x = { hero: hero, m: MEM, callBtns: [], langBtns: [], playing: false, pos: 0, ended: false, clock: 'page', raf: null, busy: false };
       var page = el('div', 'em-page');
       // ---- 1 «عند الدفاع المدني»: the call, heard and read ----
-      var c1 = el('section', 'card em-col em-col1'); c1.setAttribute('data-film', 'ems-col1');
+      var c1 = el('section', 'card em-col em-col1 em-paper'); c1.setAttribute('data-film', 'ems-col1');
       x.h1 = colHead('1');
-      x.h1.sub.classList.add('em-privacy');
-      x.privT = el('span');
-      x.h1.sub.append(h.icon('shield-check', 'ic-sm'), x.privT);
+      x.h1.sub.hidden = true;
       x.active = el('div', 'em-active'); x.active.setAttribute('data-film', 'ems-active');
       x.title = el('p', 'em-title'); x.start = el('p', 'em-start');
       x.active.append(x.title, x.start);
@@ -181,7 +180,7 @@
       x.play = btn('em-play', '', function () { if (x.playing) pause(x); else play(x); }, 'play');
       x.play.setAttribute('data-film', 'ems-play');
       x.replay = btn('em-replay', '', function () { replay(x); }, 'rotate-ccw');
-      x.player.append(x.wave, x.play, x.replay);
+      x.player.append(x.play, x.wave, x.replay);
       x.voiceChip = el('p', 'em-voice');
       x.quote = el('div', 'em-quote');
       x.words = el('p', 'em-words'); x.words.setAttribute('data-film', 'ems-words');
@@ -191,6 +190,9 @@
       // ---- 2 «يطلع: أعداد فقط»: the counts, checked by a person, then sent ----
       var c2 = el('section', 'card em-col em-col2'); c2.setAttribute('data-film', 'ems-col2');
       x.h2 = colHead('2');
+      x.h2.sub.hidden = true;
+      x.v7sum = el('p', 'em-v7sum'); x.v7sum.setAttribute('role', 'status');
+      x.tags = el('ul', 'em-tags'); x.tags.setAttribute('data-film', 'ems-tags');
       x.legend = el('p', 'em-legend');
       x.note = el('p', 'em-note'); x.note.setAttribute('role', 'status');
       x.fields = el('div', 'em-ccs'); x.fields.setAttribute('data-film', 'ems-fields');
@@ -206,10 +208,13 @@
       x.checkRow.append(x.check, x.checkT);
       x.sendRow = el('div', 'em-sendrow');
       x.send = btn('btn-go btn-lg em-send', '', function () { submit(x); }, 'send');
+      x.dest = el('span', 'em-dest'); x.destT = el('span'); x.dest.append(h.icon('hospital', 'ic-sm'), x.destT); x.send.append(x.dest);
       x.send.setAttribute('data-film', 'ems-send');
       x.updBack = btn('btn-quiet', '', function () { x.m.mode = 'sent'; x.m.error = null; x.m.ticked = false; V.render.again(); });
       x.sendRow.append(x.send, x.updBack);
-      x.gate.append(x.checkRow, x.sendRow);
+      x.priv = el('p', 'em-v7priv');
+      x.fnote = el('p', 'em-v7note'); x.fnote.append(h.icon('info', 'ic-sm'), (x.fnoteT = el('span')));
+      x.gate.append(x.priv, x.checkRow, x.sendRow, x.fnote);
       x.err = el('p', 'err em-err'); x.err.setAttribute('role', 'alert'); x.err.hidden = true;
       x.after = el('div', 'em-after');
       x.sentLine = el('p', 'em-sl');
@@ -227,7 +232,7 @@
       var askActs = el('div', 'em-acts'); askActs.append(x.askYes, x.askNo);
       x.ask.append(x.askQ, askActs);
       x.after.append(x.sentLine, x.acts, x.ask);
-      c2.append(x.h2.root, x.legend, x.note, x.fields, x.sum, x.unsure, x.gate, x.err, x.after);
+      c2.append(x.h2.root, x.v7sum, x.tags, x.legend, x.note, x.fields, x.sum, x.unsure, x.gate, x.err, x.after);
       // ---- 3 «يصل إلى تبيان»: the HL7 messages and the hospital's ACK ----
       var c3 = el('section', 'card em-col em-col3'); c3.setAttribute('data-film', 'ems-col3');
       x.h3 = colHead('3');
@@ -250,9 +255,8 @@
       x.pick.append(x.pickCalls, x.pickLang);
       x.libNote = el('p', 'em-libnote');
       lb.append(lh, x.pick, x.libNote);
-      var a1 = arrow(), a2 = arrow();
-      x.arrows = [a1, a2];
-      page.append(c1, a1, c2, a2, c3, lb);
+      x.arrows = [];
+      page.append(c1, c2, c3, lb);
       main.append(page);
       x.root = page;
       x.audio = new Audio();
@@ -276,7 +280,7 @@
       x.arrows.forEach(function (a) { a.classList.toggle('ltr', ul === 'en'); });
       // 1 the call: the active call and its start time, play, pause, replay, the transcript
       txt(x.h1.t, c.T('em.c1'));
-      txt(x.privT, c.T('em.privacy'));
+      x.hero.set({ photo: 'img/v7/hero-ems.jpg', title: c.T('page.ems-new.name'), sub: c.T('em.v7.hero.sub') });
       txt(x.title, c.T('ems.call', { n: k.n, cause: c.T('cause.' + k.cause) }) + (sig ? ' · ' + c.ltr(sig.id) : ''));
       h.segs(x.start, m.started ? c.R('em.start.at', { time: m.started }) : [[c.T('em.start.ready'), 0]]);
       h.label(x.play, x.playing ? c.T('em.pause') : (x.pos > 0 && !x.ended ? c.T('em.resume') : c.T('ems.play')));
@@ -295,6 +299,7 @@
       txt(x.h2.sub, c.T('em.c2.sub'));
       txt(x.legend, c.T('em.legend'));
       var chk = fields(x, c, st);
+      v7counts(x, c, st);
       gate(x, c, st, chk);
       after(x, c, sig);
       // 3 what arrives
@@ -558,6 +563,32 @@
     x.unsure.hidden = !shown.length;
     txt(x.unsure, shown.length ? c.T('em.unsure.line', { fields: shown.map(function (k) { return c.T('em.f.' + k); }).join(c.lang === 'en' ? ', ' : '، ') }) : '');
     return chk;
+  }
+  // v7: the summary line and the luggage tags, one per injured person, from the counts on the form.
+  function v7counts(x, c, st) {
+    var f = x.m.form;
+    x.v7sum.hidden = !f;
+    x.tags.hidden = !f;
+    var key = f ? [f.red, f.yellow, f.green, f.total].join() + c.lang : '';
+    if (x.tagsKey !== key) {
+      x.tagsKey = key;
+      clear(x.tags);
+      if (f) {
+        x.tags.setAttribute('aria-label', c.T('em.v7.tags'));
+        COUNTS.forEach(function (k) {
+          for (var i = 0; i < f[k]; i++) {
+            var li = el('li', 'em-tg em-tg-' + k);
+            var body = el('span', 'em-tgb', c.T('em.v7.tag.' + k));
+            li.append(el('i', 'em-tgs'), body);
+            x.tags.append(li);
+          }
+        });
+      }
+    }
+    txt(x.v7sum, f ? c.T('em.v7.sum', { injured: c.T('n.injured', { n: f.total }, f.total), red: f.red, yellow: f.yellow, green: f.green }) : '');
+    txt(x.priv, c.T('em.v7.privacy'));
+    txt(x.fnoteT, c.T('em.v7.forecast'));
+    txt(x.destT, st && st.hospital ? c.L(st.hospital, 'name') : c.T('em.hospital.demo'));
   }
   // «تأكد من الأعداد قبل الإرسال»: ticking it is the person's own check, so it also clears the doubtful words.
   function confirmCounts(x, on) {

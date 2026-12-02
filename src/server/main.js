@@ -49,7 +49,7 @@ async function start({
     }
   };
 
-  api = createApi({ state, feed, consoleDir, mllpPort: () => actualMllp, receiverMax: (prefix) => receiver.maxNumber(prefix || 'S'), log, cloud, testFullState: testFullState === true });
+  api = createApi({ state, feed, consoleDir, mllpPort: () => actualMllp, receiverMax: (prefix) => receiver.maxNumber(prefix || 'S'), receiverReset: () => receiver.reset(), log, cloud, testFullState: testFullState === true });
   const server = http.createServer(api);
   try {
     await new Promise((resolve, reject) => {

@@ -1,0 +1,97 @@
+/* v7 «الشبكة» (Thu 3/12): the real map of Amman with the real driving routes and one card per hospital.
+   Tokens only: no colour literals, no gradients, no text shadows. Type sizes 12 · 14 · 16 · 20 · 28 · 40; radius 16 at most.
+   The map box is laid out left-to-right (it is a picture: pixel positions do not mirror); the cards inside read in the
+   page direction. Map, routes and drive times are real; the hospital names and bed counts are simulated (head pills). */
+.nw-head { flex-wrap: wrap; }
+.nw-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
+
+.nw-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--sp-4); align-items: start; }
+.nw-mapcol { min-width: 0; }
+.nw-side { min-width: 0; }
+.nw-main { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+
+/* the map */
+.nw-stage { position: relative; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; background: var(--canvas-2); }
+.nw-mapbox { position: relative; width: 100%; }
+.nw-img { display: block; width: 100%; height: auto; }
+.nw-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nw-route { fill: none; stroke: var(--teal); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.nw-mk-c { fill: var(--surface); stroke: var(--teal-deep); stroke-width: 6; }
+.nw-mk-p { fill: none; stroke: var(--teal-deep); stroke-width: 6; stroke-linecap: round; }
+.nw-mk.is-self .nw-mk-c { fill: var(--petrol); stroke: var(--surface); stroke-width: 8; }
+.nw-mk.is-self .nw-mk-p { stroke: var(--surface); stroke-width: 8; }
+/* the map is geography: its labels and cards sit at physical x, in both languages (never mirrored) */
+.nw-place { position: absolute; left: var(--x); inset-block-start: var(--y); transform: translate(-50%, -50%); font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; pointer-events: none; }
+.nw-loading { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-size: 14px; }
+
+/* the hospital cards, over the map */
+.nw-cards { position: absolute; inset: 0; pointer-events: none; }
+.nw-card { position: absolute; left: var(--x); inset-block-start: var(--y); width: 24%; min-width: 176px; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); color: var(--petrol); pointer-events: auto; }
+.nw-card.is-self { border: 2px solid var(--petrol); }
+.nw-card-h { display: flex; flex-direction: column; gap: 0; }
+.nw-card-n { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.nw-card-s, .nw-card-c, .nw-card-f { font-size: 12px; line-height: 1.4; }
+.nw-card-m { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nw-card-b { display: flex; align-items: center; gap: 6px; }
+.nw-card-f { max-width: 6em; }
+.nw-big { font-size: 28px; font-weight: 700; line-height: 1; }
+.nw-card.nw-lv-room .nw-big, .nw-near-v.nw-lv-room { color: var(--stable); }
+.nw-card.nw-lv-tight .nw-big, .nw-near-v.nw-lv-tight { color: color-mix(in srgb, var(--warning) 55%, var(--petrol)); }
+.nw-card.nw-lv-short .nw-big, .nw-near-v.nw-lv-short { color: var(--critical); }
+.nw-cells { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; direction: ltr; }
+.nw-cell { display: flex; flex-direction: column; align-items: center; padding: 2px 0; border: 2px solid var(--surface); border-radius: 6px; line-height: 1.3; }
+.nw-cell-v { font-size: 14px; font-weight: 700; }
+.nw-cell-l { font-size: 12px; color: var(--muted); }
+.nw-cell.is-sel { border-color: var(--petrol); }
+.nw-cell.nw-lv-room { background: color-mix(in srgb, var(--stable) 14%, var(--surface)); }
+.nw-cell.nw-lv-tight { background: color-mix(in srgb, var(--warning) 24%, var(--surface)); }
+.nw-cell.nw-lv-short { background: color-mix(in srgb, var(--critical) 14%, var(--surface)); }
+.nw-cell.nw-lv-room .nw-cell-v { color: var(--stable); }
+.nw-cell.nw-lv-tight .nw-cell-v { color: color-mix(in srgb, var(--warning) 55%, var(--petrol)); }
+.nw-cell.nw-lv-short .nw-cell-v { color: var(--critical); }
+
+/* time control, legend, attribution */
+.nw-time { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); padding: 12px 16px; border: 1px solid var(--rule); border-radius: 16px; background: var(--surface); }
+.nw-time-l { font-size: 14px; font-weight: 600; color: var(--petrol); }
+.nw-seg { flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 4px; }
+.nw-seg .nb-radio { flex: 1 1 0; justify-content: center; min-width: 72px; }
+.nw-seg .nb-dot { display: none; }
+.nw-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0; font-size: 12px; color: var(--ink-2); }
+.nw-li { display: inline-flex; align-items: center; gap: 6px; }
+.nw-sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.nw-sw.nw-lv-room { background: var(--stable); }
+.nw-sw.nw-lv-tight { background: var(--warning); }
+.nw-sw.nw-lv-short { background: var(--critical); }
+.nw-attr { margin: 0; font-size: 12px; }
+
+/* the side column */
+.nw-near { display: flex; flex-direction: column; gap: 8px; }
+.nw-near-s { margin: 0; font-size: 12px; }
+.nw-near-l { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.nw-near-i { display: grid; grid-template-columns: 1fr auto 40px; align-items: center; gap: 8px; min-height: 44px; border-block-end: 1px solid var(--rule); font-size: 14px; }
+.nw-near-i:last-child { border-block-end: 0; }
+.nw-near-n { font-weight: 600; }
+.nw-near-t { font-size: 12px; }
+.nw-near-v { justify-self: end; min-width: 32px; padding: 2px 8px; border-radius: 6px; text-align: center; font-weight: 700; background: color-mix(in srgb, var(--stable) 14%, var(--surface)); }
+.nw-near-v.nw-lv-tight { background: color-mix(in srgb, var(--warning) 24%, var(--surface)); }
+.nw-near-v.nw-lv-short { background: color-mix(in srgb, var(--critical) 14%, var(--surface)); }
+.nw-near-i.is-zero { color: var(--muted); }
+.nw-near-i.is-zero .nw-near-v { background: var(--canvas-2); color: var(--muted); }
+
+/* the numbers in detail */
+.nw-det { margin-block-start: var(--sp-4); }
+.nw-det > summary { cursor: pointer; padding: 12px 0; font-size: 16px; font-weight: 600; color: var(--petrol); }
+
+@media (max-width: 1100px) {
+  .nw-grid { grid-template-columns: minmax(0, 1fr); }
+}
+/* phones: the map shrinks with its routes and markers; the cards become a list under it */
+@media (max-width: 860px) {
+  .nw-place { display: none; }
+  .nw-cards { position: static; pointer-events: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+  .nw-card { position: static; width: auto; min-width: 0; }
+  .nw-time { padding: 12px; }
+  .nw-seg .nb-radio { min-width: 60px; padding: 0 4px; }
+}
+.nw-cards.is-flat { position: static; display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+.nw-cards.is-flat .nw-card { position: static; width: auto; min-width: 0; }

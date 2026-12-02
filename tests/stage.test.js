@@ -41,9 +41,7 @@ test('addendum 2: three stage runs in a row (/reset, preset call) each match tes
       const t = r.json.forecast.shifts.find((s) => s.is_tonight);
       assert.deepEqual([t.nurses_needed, t.roster], [9, 8]);
     }
-    // each run is a new signal, so the IDs climb: S001, then S002 or later
-    assert.ok(ids.every((id) => /^S\d{3,6}$/.test(id)), ids.join(' '));
-    for (let i = 1; i < ids.length; i++) assert.ok(Number(ids[i].slice(1)) > Number(ids[i - 1].slice(1)), ids.join(' '));
-    assert.ok(Number(ids[1].slice(1)) >= 2, ids.join(' '));
+    // /reset restarts the numbering, so every run's call is S001 again
+    assert.deepEqual(ids, ['S001', 'S001', 'S001']);
   } finally { await srv.close(); }
 });

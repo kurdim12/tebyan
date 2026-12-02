@@ -78,8 +78,8 @@ test('M6 census: an update changes census.now and recomputes; /reset restores 14
     matchLock(s.forecast.shifts, lock.scenarios.after_call, 'call after reset');
     const t = s.forecast.shifts.find((x) => x.is_tonight);
     assert.deepEqual([t.nurses_needed, t.roster], [9, 8]);
-    // batch numbering continues across /reset
-    assert.equal((await http(p, 'POST', '/census', { admit: 1, discharge: 0 })).json.batch_id, 'C004');
+    // batch numbering starts again after /reset
+    assert.equal((await http(p, 'POST', '/census', { admit: 1, discharge: 0 })).json.batch_id, 'C001');
   } finally { await srv.close(); }
 });
 

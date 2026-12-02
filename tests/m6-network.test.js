@@ -24,7 +24,7 @@ function expectedSuggestion(net) {
 
 test('M6 network: config/network.json is the six hospitals of the brief, validated at load', () => {
   assert.deepEqual(cfg.hospitals.map((h) => [h.id, h.name_ar, h.travel_min]), [
-    ['A', 'مستشفى أ', 0], ['B', 'مستشفى ب', 12], ['C', 'مستشفى ج', 18], ['D', 'مستشفى د', 25], ['E', 'مستشفى هـ', 35], ['F', 'مستشفى و', 48]
+    ['A', 'مستشفى أ', 0], ['B', 'مستشفى ب', 3], ['C', 'مستشفى ج', 10], ['D', 'مستشفى د', 10], ['E', 'مستشفى هـ', 16], ['F', 'مستشفى و', 17]
   ]);
   const others = cfg.hospitals.filter((h) => !h.self);
   assert.deepEqual(others.map((h) => [h.capacity, h.ratio, h.rosterDay, h.rosterEve, h.rosterNight, h.census, h.admitsPerDay, h.meanLosDays]), [
@@ -150,8 +150,8 @@ test('M6 network: six hospitals, four horizons, bands, A equal to the main forec
         assert.equal(net.suggestion.to_name_en, 'Hospital ' + net.suggestion.to);
         assert.ok(/^This ICU /.test(net.suggestion.reason_en), net.suggestion.reason_en);
         assert.deepEqual(pick(net.suggestion, { id: 0, from: 0, to: 0, to_name_ar: 0, count: 0, travel_min: 0, horizon: 0, reason_ar: 0 }), {
-          id: 'T001', from: 'A', to: 'C', to_name_ar: 'مستشفى ج', count: 1, travel_min: 18, horizon: 'h24',
-          reason_ar: 'لا سرير فارغًا مع ممرض في هذه العناية بعد 24 ساعة (0)، ولدى مستشفى ج مكان الآن (7) وبعد 24 ساعة (5)، ويبعد 18 دقيقة.'
+          id: 'T001', from: 'A', to: 'C', to_name_ar: 'مستشفى ج', count: 1, travel_min: 10, horizon: 'h24',
+          reason_ar: 'لا سرير فارغًا مع ممرض في هذه العناية بعد 24 ساعة (0)، ولدى مستشفى ج مكان الآن (7) وبعد 24 ساعة (5)، ويبعد 10 دقائق.'
         });
       }
     }

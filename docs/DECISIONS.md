@@ -787,3 +787,34 @@ The team said the v1 film's voice was dead and robotic, there was no music to fe
       - Build output, backups, rendered films, graded clips and unused media candidates are left out (`.gitignore`).
       - A secret scan of the committed files found no credentials.
     - **Also:** `docs/TECH_STACK.md` lists the stack, the models and the AI used (none at runtime). The hosted copy was redeployed at the user's word («Redeploy it») as version 724364b0; its console files match this PC's.
+
+138. **The v7 screens, on a preview only: «نداء جديد», «الليلة», «ماذا لو», «الشبكة» (Thu 3/12, after midnight).**
+    - **The ask:** the team's nine notes for the v7 design pack (`tebyan_ui_v7_for_kurdi.zip`). The zip itself never reached this PC, so the four v7 mock-ups (WhatsApp images, Wed 23:53) were the design.
+    - **Where:**
+      - branch `ui-v7`, in a git worktree (`Desktop\tebyan-v7`);
+      - deployed as a separate Worker, https://tebyan-haac-preview.abdalrhmankurdi12.workers.dev, with `cloudflare/wrangler.preview.jsonc`. Workers with Durable Objects get no Cloudflare preview URLs, hence a second Worker.
+      - The live link (tebyan-haac, 724364b0) and the stage build on `main` are untouched.
+    - **The only data change:** `travel_min` in `config/network.json` is the OSRM drive time from the design's real map: B 3, C 10, D 10, E 16, F 17.
+      - Each fictional hospital matches its map location through the design's own bed numbers (capacity and occupancy). For example C is Prince Hamza: 24 beds, 15 occupied.
+      - T001 stays A → C, now 10 minutes. The lock is unchanged (acc2e14212bd). The fixtures were regenerated.
+    - **The screens:**
+      - **Shared photo hero** (`console/v7.css`, `hero()` in `view.js`): the photo on the end side, the words on petrol. The caption reads «صورة مولّدة بالذكاء الاصطناعي» / "AI-generated image".
+      - **«نداء جديد»:** two columns. The transcript is a paper card with the Daro voice chip (decision 136). The counts are triage tags. The HL7 rows and the call library sit below.
+      - **«الليلة»:** the decision comes first (137). The verdict is the hero, with a red verdict putting the request button in the hero under the sub-line. Then the 9-shift strip, the ward, the 2,000 futures as dots, and «ليش هيك؟».
+      - **«ماذا لو»:** the experiment as a sentence in the hero, the controls, a balance scale, and now vs the experiment per shift, with «حوّلها لطلب ممرض» and «ارجع للخطة».
+      - **«الشبكة»:** a real map of Amman with the OSRM routes. The names stay fictional, as do the bed counts. The two pills read «الخريطة والطرق وأزمنة القيادة حقيقية» (teal) and «أسماء المستشفيات وأعداد الأسرّة بالمحاكاة» (amber). Then the nearest-bed list, the transfer card, the time control, and the numbers table in a collapsed details box.
+    - **Photos:** frames from the team's own AI film clips (intro A for the ambulance, intro D for the ICU, canvas f1 for the nurses' station) stand in until the design pack's photos arrive.
+    - **The map:** drawn here from OpenStreetMap data (Overpass, ODbL), because the OSM tile servers refuse tile downloads.
+      - The routes and their times come from the OSRM demo server. The screen still shows `travel_min`, so there is one drive time per hospital.
+      - The attribution is on screen. Builders: `map_assets.py` and `map_render.py` (session scratchpad); outputs in `console/img/v7/map/`.
+    - **Also fixed:**
+      - the top bar shows only the scenario clock (the search box stays: it really finds pages);
+      - the EN button is visible on the landing and role pages;
+      - `/reset` restarts S001 / R001 / T001 (and L, C, N), with the receiver archiving its inbox (`tests/reset-ids.test.js`);
+      - `.jpg` is served;
+      - `.gitattributes` keeps `tests/lock.json` byte-exact on Windows checkouts.
+    - **Checks:**
+      - 187 of 187 tests, the lock unchanged;
+      - 16 screenshots (4 screens × AR/EN × before/after S001) in `docs/screens/v7/`, plus one sheet per screen;
+      - the preview's files match the branch byte for byte.
+    - **Open:** the design pack's own photos (and its map, if it has one) replace the stand-ins when the zip arrives. `story.js` step 8 no longer switches to a floor view: «الليلة» shows the ward on its main view now.

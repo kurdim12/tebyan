@@ -160,7 +160,7 @@ function createState({ dataDir, log, onChange }) {
     if (timer.unref) timer.unref();
   }
 
-  // Ids never repeat: S (calls), L (OR lists) and C (census batches) continue across /reset and, via the inbox, restarts.
+  // Ids never repeat within a run: S (calls), L (OR lists) and C (census batches) continue, via the inbox, across restarts; /reset starts them again at 001.
   function nextId(prefix, receiverMax) {
     const n = Math.max(Number(receiverMax) || 0, lastIssued[prefix]) + 1;
     lastIssued[prefix] = n;
@@ -883,6 +883,9 @@ function createState({ dataDir, log, onChange }) {
   // The caller has already reconnected the feed, and runs recompute('reset') afterwards.
   function reset() {
     cancelTimer();
+    // After a reset the numbering starts again: S001, L001, C001, R001, T001, N001 (the receiver forgets its inbox ids too).
+    lastIssued.S = 0; lastIssued.L = 0; lastIssued.C = 0;
+    lastRequestNo = 0; lastTransferNo = 0; lastAlertNo = 0;
     signals = [];
     hl7Recent = [];
     ledger = engine.ledgerInit({});

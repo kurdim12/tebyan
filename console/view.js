@@ -512,7 +512,7 @@
     if (R.timesSig !== tsig) {
       R.timesSig = tsig;
       clear(R.times);
-      s.times.forEach(function (x) {
+      s.times.filter(function (x) { return x.id === 'scenario'; }).forEach(function (x) {
         var g = el('div', 'time');
         g.setAttribute('data-time', x.id);
         g.title = x.hint;
@@ -524,7 +524,7 @@
         R.times.append(g);
       });
     }
-    R.times.hidden = !s.times.length;
+    R.times.hidden = !s.times.some(function (x) { return x.id === 'scenario'; });
     txt(R.note, s.foot);
     txt(R.transport, s.transport);
     txt(R.compute, s.compute);
@@ -842,6 +842,31 @@
   // «أعد المحاولة»: the next render builds the page anew.
   function reset() { P = null; }
   function failed() { return !!(P && P.err); }
+  /* v7 (Thu 3/12): the photo hero of «نداء جديد», «الليلة», «ماذا لو» and «الشبكة» (console/v7.css). opts: { photo,
+     title, sub, level ('stable' | 'warning' | 'critical' | null), caption } → { root, img, title, sub, acts, cap,
+     set(opts) }. A photo that fails to load is hidden, so the petrol band shows instead. */
+  function hero(opts) {
+    var root = el('section', 'v7-hero');
+    root.setAttribute('data-film', 'v7-hero');
+    var img = el('img', 'v7-hero-img'); img.alt = ''; img.setAttribute('aria-hidden', 'true'); img.decoding = 'async';
+    img.addEventListener('error', function () { img.hidden = true; });
+    var body = el('div', 'v7-hero-body');
+    var title = el('h1', 'v7-hero-title'), sub = el('p', 'v7-hero-sub'), acts = el('div', 'v7-hero-acts');
+    body.append(title, sub, acts);
+    var cap = el('p', 'v7-hero-cap');
+    root.append(img, el('div', 'v7-hero-shade'), body, cap);
+    var x = { root: root, img: img, title: title, sub: sub, acts: acts, cap: cap };
+    x.set = function (o) {
+      o = o || {};
+      if (o.photo && img.getAttribute('src') !== o.photo) { img.hidden = false; img.src = o.photo; }
+      if (o.title !== undefined) txt(title, o.title);
+      if (o.sub !== undefined) { txt(sub, o.sub); sub.hidden = !o.sub; }
+      if (o.level !== undefined) { if (o.level) root.setAttribute('data-level', o.level); else root.removeAttribute('data-level'); }
+      txt(cap, o.caption !== undefined ? o.caption : H.t('v7.photo.caption'));
+    };
+    x.set(opts);
+    return x;
+  }
   // A page that changes on its own (the radio call) asks for a fresh render through the controller.
   render.again = function () { if (H && H.render) H.render(); };
   function resized() { if (P && P.refs && P.refs.body && P.refs.body.fan) P.refs.body.fan.refresh(); }
@@ -852,6 +877,6 @@
     page: page, has: function (id) { return !!PAGES[id]; },
     h: { el: el, txt: txt, clear: clear, segs: segs, segsText: segsText, roll: roll, btn: btn, label: label, disable: disable, icon: icon, card: card, cardHead: cardHead,
       legendItem: legendItem, pageHead: pageHead, guard: guard, stopBlock: stopBlock, fanLegend: fanLegend, meta: meta, setMeta: setMeta, flash: flash,
-      DecisionCard: DecisionCard, logo: logo, busy: busy, sourcesLink: sourcesLink, ltr: ltr, H: function () { return H; } }
+      DecisionCard: DecisionCard, logo: logo, busy: busy, sourcesLink: sourcesLink, ltr: ltr, hero: hero, H: function () { return H; } }
   };
 })(this);

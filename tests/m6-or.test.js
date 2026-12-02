@@ -253,7 +253,7 @@ test('M6 API: OR reconcile updates the ledger, persists across a restart, and /r
     assert.equal(s.forecast.or_effect, null);
     s.forecast.shifts.forEach((x, i) => assert.equal(x.p80, lock.scenarios.before.shifts[i].plan));
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dataDir, 'or-ledger.json'), 'utf8')), { a: 0.93, b: 9.07, lists: 0, booked: 0, cancelled: 0 });
-    assert.equal((await http(p, 'POST', '/orlist', {})).json.list_id, 'L003', 'numbering continues across /reset');
+    assert.equal((await http(p, 'POST', '/orlist', {})).json.list_id, 'L001', 'numbering starts again after /reset');
   } finally { await srv.close(); }
 });
 

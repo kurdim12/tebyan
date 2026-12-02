@@ -77,3 +77,4 @@ The audio agent was stopped. Its partial output is in `.build/`, and possibly in
 | 23:27 | voice-ar | RED 185/186 | acc2e14212bd | — | — |
 | 23:28 | voice-ar | green 186/186 | acc2e14212bd | backups/2328-voice-ar.zip (1758769 KB) | — |
 | 23:48 | roles | green 186/186 | acc2e14212bd | backups/2348-roles.zip (2187306 KB) | — |
+| 00:33 | v7-preview | green 187/187 | acc2e14212bd | backups/0033-v7-preview.zip (355551 KB) | — |

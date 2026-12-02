@@ -1,5 +1,7 @@
 'use strict';
-/* الليلة and الـ 72 ساعة (stream C; fix contract §7: the owner's screens 1 and 2).
+/* الليلة (v7, Thu 3/12) and الـ 72 ساعة. Tonight is one view: the photo hero with the verdict (and, while the roster is
+   short, the request button), the nine-shift strip, the ward's floor plan, the 2,000 nights and «ليش هيك؟».
+   The older notes below describe the stream-C pages this replaced (stream C; fix contract §7).
    Tonight has two views, switched by two tabs at the top and kept in the UI state (ui.tnView), no page id of its own:
    «لوحة الليلة» (screen 1) — the question and its answer, the KPI row, the 2,000 futures, the 72 hours, the alerts,
    «ليش تغيّر الرقم؟» with the one primary button, the demand sources, the shift heatmap; «توزيع الأسرّة» (screen 2) —
@@ -120,255 +122,6 @@
     t.append(thead, tb);
   }
 
-  /* ---------- «لوحة الليلة» (screen 1) ---------- */
-  function buildDash(x) {
-    var dash = el('div', 'tnd');
-    var main = el('div', 'tnd-main'), side = el('div', 'tnd-side');
-    // the question, its answer, the shift and the data's freshness
-    var hd = el('header', 'tn-head');
-    x.title = el('h1', 'tn-title');
-    x.answer = film(el('p', 'tn-answer'), 'tn-answer');
-    x.sub = film(el('p', 'tn-sub'), 'tn-context');
-    x.fresh = el('span', 'tn-fresh');
-    x.tabSlot = el('div', 'tn-tabslot');
-    // row 1: the question and the tabs; row 2: the answer as a pill and the shift line
-    var r1 = el('div', 'tn-hrow'), r2 = el('div', 'tn-hrow2');
-    r1.append(x.title, x.tabSlot);
-    r2.append(x.answer, x.sub);
-    hd.append(r1, r2);
-    // the KPI row
-    x.kpis = film(el('div', 'tn-kpis'), 'tn-kpis');
-    x.kpi = {};
-    ['occ', 'free', 'nurses', 'risk'].forEach(function (id) {
-      var k = { root: el('section', 'tn-kpi tn-kpi-' + id) };
-      k.ic = el('span', 'tn-kpi-ic');
-      k.k = el('h2', 'tn-kpi-k');
-      var top = el('div', 'tn-kpi-top'); top.append(k.ic, k.k);
-      var body = el('div', 'tn-kpi-body');
-      k.v = el('b', 'tn-kpi-v num'); k.v.dir = 'ltr';
-      if (id === 'risk') film(k.v, 'tn-risk');
-      if (id === 'occ') { k.ringBox = el('span', 'tn-kpi-ring'); k.ring = F.Ring(k.ringBox); body.append(k.ringBox); }
-      body.append(k.v);
-      k.sub = el('p', 'tn-kpi-sub');
-      k.root.append(top, body, k.sub);
-      x.kpi[id] = k;
-      x.kpis.append(k.root);
-    });
-    // the 72 hours (the fan; a column opens the 72 hours at that shift)
-    // the 72 hours as the target image draws them: band, median, the beds with a nurse, the capacity, one shift's tip
-    var fanCard = film(card('tn-fan-card'), 'tn-fan');
-    x.fh = head2('', 'info');
-    x.fanBox = el('div', 'tn-fan');
-    x.fleg = el('div', 'legend l72-lg');
-    fanCard.append(x.fh.root, x.fanBox, x.fleg);
-    x.fan = F.Line72(x.fanBox, { height: 236, onSelect: open72 });
-    // the demand sources and the shift heatmap, side by side
-    var low = el('div', 'tnd-low');
-    x.heat = film(card('tn-heat-card'), 'strip');
-    x.hh = head2('', 'calendar');
-    x.heatT = film(el('table', 'st tn-heat'), 'tn-heat');
-    var heatWrap = el('div', 'st-wrap'); heatWrap.append(x.heatT);
-    x.heatLeg = el('div', 'legend tn-heat-lg');
-    x.heatNote = el('p', 'tn-csub');
-    x.heat.append(x.hh.root, heatWrap, x.heatLeg, x.heatNote);
-    x.sk = film(card('tn-sk-card'), 'tn-sankey');
-    x.skh = head2('', 'info');
-    x.skBox = el('div', 'tn-sk');
-    x.skChart = F.Sankey(x.skBox);
-    x.skEmpty = el('p', 'tn-csub');
-    x.skFoot = el('p', 'tn-pill tn-sk-foot');
-    x.sk.append(x.skh.root, x.skBox, x.skEmpty, x.skFoot);
-    low.append(x.heat, x.sk);
-
-    // the 2,000 futures, the plain-word P80 and the sources link
-    x.hist = film(card('tn-hist-card'), 'dist');
-    x.histH = head2('', null);
-    x.histBox = film(el('div', 'tn-hist'), 'tn-hist');
-    x.histChart = F.Hist(x.histBox);
-    x.histFoot = el('p', 'tn-pill tn-hist-foot');
-    var det = film(el('div', 'tn-hist-det'), 'tn-details');
-    x.p80 = el('p', 'tn-p80');
-    det.append(x.p80);
-    // «مصادر الأرقام» moves to the card's head (the target image has no text under the chart)
-    var src = h.sourcesLink();
-    if (src) { src.classList.add('tn-src'); x.histH.root.append(src); }
-    x.hmeta = meta();
-    x.hist.append(x.histH.root, x.histBox, x.histFoot, det, x.hmeta);
-    // the alerts
-    x.al = film(card('tn-al-card'), 'tn-banner');
-    x.alh = head2('', 'bell');
-    x.alList = el('ul', 'tn-al-list');
-    x.alEmpty = el('p', 'tn-csub');
-    x.alMore = el('a', 'tn-al-more');
-    x.al.append(x.alh.root, x.alList, x.alEmpty, x.alMore);
-    // «ليش تغيّر الرقم؟» with the one primary button
-    x.why = film(card('tn-why-card'), 'why-panel');
-    x.wh = head2('', 'sparkles');
-    x.wave = el('span', 'wave'); x.wave.setAttribute('aria-hidden', 'true');
-    for (var i = 0; i < 5; i++) x.wave.append(el('i'));
-    x.wText = film(el('p', 'tn-why-t'), 'tn-why');
-    x.wSig = el('a', 'tn-sig');
-    x.eff = film(el('div', 'tn-eff'), 'tn-effect');
-    x.effK = el('span', 'tn-eff-k'); x.effV = el('b', 'tn-eff-v num'); x.effV.dir = 'ltr';
-    x.eff.append(x.effK, x.effV);
-    x.act = film(btn('btn-go btn-lg tn-go', '', function () { askTonight(x.act); }), 'tn-action');
-    x.act.append(icon('arrow-right', 'tn-go-ic'));
-    x.status = el('p', 'tn-status'); x.status.setAttribute('role', 'status');
-    x.note = el('p', 'tn-note');
-    x.why.append(x.wh.root, x.wave, x.wText, x.wSig, x.eff, x.act, x.status, x.note);
-    // the decision first (header → why + the one button → KPIs → 72 hours → low row); the side holds the alerts and the futures
-    main.append(hd, x.why, x.kpis, fanCard, low);
-    side.append(x.al, x.hist);
-    dash.append(main, side);
-    return dash;
-  }
-
-  function renderDash(x, vm) {
-    var hd = vm.head;
-    txt(x.title, hd.title);
-    x.answer.className = 'tn-answer ' + (hd.need ? 'is-need' : 'is-ok');
-    x.answer.setAttribute('data-level', hd.level);
-    txt(x.answer, hd.answer);
-    // the data's freshness lives in the top bar now (the target images); a stale feed still says so here
-    txt(x.sub, hd.sub);
-    if (hd.stale) {
-      x.fresh.className = 'tn-fresh is-stale';
-      txt(x.fresh, hd.fresh);
-      x.sub.append(' · ', x.fresh);
-    }
-    vm.kpis.forEach(function (m) {
-      var k = x.kpi[m.id];
-      if (!k.ic.firstChild) k.ic.append(icon(m.icon));
-      txt(k.k, m.k);
-      k.root.setAttribute('data-level', m.level);
-      setNum(k.v, m.v, k.root);
-      if (k.ring) k.ring.update(m.ring);
-      k.sub.hidden = !m.sub; txt(k.sub, m.sub);
-    });
-    // the 72 hours
-    txt(x.fh.title, vm.fanHead.title);
-    var lsig = vm.line.legend.map(function (l) { return l.text; }).join('|');
-    if (x.fleg._sig !== lsig) {
-      x.fleg._sig = lsig;
-      clear(x.fleg);
-      vm.line.legend.forEach(function (l) { var s = el('span', 'l72-lg-i'); s.append(el('i', 'l72-key l72-key-' + l.id), el('span', null, l.text)); x.fleg.append(s); });
-    }
-    x.fan.update(vm.line);
-    // the heatmap
-    var ht = vm.heat;
-    txt(x.hh.title, ht.title);
-    shiftTable(x.heatT, ht, { days: true, title: ht.open, onPick: open72 });
-    clear(x.heatLeg);
-    ht.legend.forEach(function (l) { var s = el('span'); var i = el('i', 'lg lg-lv'); i.setAttribute('data-level', l.level); s.append(i, el('span', null, l.text)); x.heatLeg.append(s); });
-    x.heatNote.hidden = !ht.riskNote; txt(x.heatNote, ht.riskNote);
-    // the demand sources
-    var sk = vm.sankey;
-    txt(x.skh.title, sk.title);
-    x.skChart.update(sk);
-    x.skBox.hidden = !sk.ok; x.skFoot.hidden = !sk.ok; x.skEmpty.hidden = sk.ok;
-    txt(x.skEmpty, sk.empty); txt(x.skFoot, sk.foot || '');
-    // the 2,000 futures
-    var hs = vm.hist;
-    txt(x.histH.title, hs.title);
-    x.histChart.update(hs);
-    x.histFoot.setAttribute('data-level', hs.level);
-    txt(x.histFoot, hs.foot);
-    txt(x.p80, hs.p80);
-    setMeta(x.hmeta, vm.meta);
-    // the alerts
-    var al = vm.alerts;
-    txt(x.alh.title, al.title);
-    clear(x.alList);
-    al.rows.forEach(function (r) {
-      var li = el('li', 'tn-al-row');
-      var a = el(r.href ? 'a' : 'div', 'tn-al-a');
-      if (r.href) a.href = r.href;
-      var t = el('span', 'tn-al-t');
-      t.append(el('strong', null, r.title), el('span', 'tn-al-l', r.line));
-      var p = el('span', 'tn-al-pill', r.pill); p.setAttribute('data-level', r.level);
-      a.append(t, p);
-      if (r.href) a.append(icon('chevron-left', 'tn-chev'));
-      li.append(a);
-      x.alList.append(li);
-    });
-    x.alEmpty.hidden = !al.empty; txt(x.alEmpty, al.empty);
-    x.alMore.hidden = !al.more;
-    if (al.more) { txt(x.alMore, al.more.text); if (al.more.href) x.alMore.href = al.more.href; else x.alMore.removeAttribute('href'); }
-    // why, its effect and the button
-    var w = vm.why;
-    txt(x.wh.title, w.title);
-    x.wave.hidden = !w.sending;
-    txt(x.wText, w.text);
-    x.wSig.hidden = !w.signal;
-    if (w.signal) { txt(x.wSig, w.signal.text); x.wSig.href = w.signal.href; }
-    var e = vm.effect;
-    x.eff.hidden = !e;
-    if (e) { x.eff.setAttribute('data-level', e.level); x.eff.setAttribute('data-kind', e.kind); txt(x.effK, e.k); setNum(x.effV, e.v, x.eff); }
-    var a2 = vm.action;
-    x.act.hidden = !a2.show;
-    if (a2.show && !x.act.classList.contains('is-busy')) { label(x.act, a2.label); h.disable(x.act, a2.why); }
-    x.status.hidden = !a2.status; txt(x.status, a2.status);
-    x.note.hidden = !a2.note || !a2.show; txt(x.note, a2.note);
-  }
-
-  /* ---------- «توزيع الأسرّة» (screen 2): the decision panel, the plan, the key ---------- */
-  function buildFloor(x) {
-    var fl = el('div', 'fp-view');
-    var hd = el('header', 'fp-head');
-    x.fTitle = el('h1', 'fp-title'); x.fSub = el('p', 'fp-sub');
-    x.tbl = film(btn('btn-sm fp-tbtn', '', function () {
-      x.showTable = !x.showTable;
-      x.tbl.setAttribute('aria-pressed', String(x.showTable));
-      x.table.hidden = !x.showTable; x.drawing.hidden = x.showTable;
-    }, 'rows-3'), 'floor-toggle');
-    x.tbl.setAttribute('aria-pressed', 'false');
-    var ht = el('div', 'fp-ht'); ht.append(x.fTitle, x.fSub);
-    x.fTabSlot = el('div', 'tn-tabslot');
-    // the logo as is and the name, beside the title (the target image); shown when the floor stands alone
-    var brand = el('div', 'fp-brand');
-    var logo = el('img', 'fp-logo'); logo.src = 'logo.png'; logo.alt = ''; logo.decoding = 'async';
-    x.fBrand = el('span', 'fp-bword');
-    brand.append(logo, x.fBrand);
-    hd.append(brand, ht, x.fTabSlot, x.tbl);
-    var fp = el('div', 'fp');
-    // the decision panel, in the image's order
-    x.panel = film(el('section', 'fp-panel'), 'floor-panel');
-    x.ph = el('h2', 'fp-ph');
-    x.pdate = el('p', 'fp-date');
-    x.numWrap = film(el('div', 'fp-nums'), 'tn-numbers');
-    x.rosterK = el('span', 'fp-num-k'); x.rosterV = el('b', 'fp-num-v num');
-    x.needK = el('span', 'fp-num-k'); x.needV = el('b', 'fp-num-v num');
-    var n1 = el('div', 'fp-num'), n2 = el('div', 'fp-num');
-    n1.append(x.rosterK, x.rosterV); n2.append(x.needK, x.needV);
-    x.numWrap.append(n1, el('i', 'fp-sep'), n2);
-    x.risk = el('div', 'fp-box fp-risk');
-    x.riskK = el('span', 'fp-box-k'); x.riskV = el('b', 'fp-box-v num'); x.riskV.dir = 'ltr';
-    x.riskLine = el('p', 'fp-box-line');
-    x.risk.append(x.riskK, x.riskV, x.riskLine);
-    x.arrow = el('div', 'fp-arrow'); x.arrow.setAttribute('aria-hidden', 'true'); x.arrow.append(icon('arrow-down'));
-    x.pEff = el('div', 'fp-box fp-after');
-    x.pEffK = el('span', 'fp-box-k'); x.pEffV = el('b', 'fp-box-v num'); x.pEffV.dir = 'ltr';
-    x.pEff.append(x.pEffK, x.pEffV);
-    x.pAct = btn('btn-go btn-lg fp-go', '', function () { askTonight(x.pAct); });
-    x.pAct.append(icon('arrow-right', 'tn-go-ic'));
-    x.pStatus = el('p', 'fp-status'); x.pStatus.setAttribute('role', 'status');
-    x.pNote = el('p', 'fp-note');
-    x.panel.append(x.ph, x.pdate, x.numWrap, x.risk, x.arrow, x.pEff, x.pAct, x.pStatus, x.pNote);
-    // the plan, or the same beds as a table
-    var plan = film(el('div', 'fp-plan'), 'floor');
-    x.drawing = el('div', 'fp-drawing');
-    x.plan = F.Plan(x.drawing);
-    x.table = el('table', 'fp-table'); x.table.hidden = true;
-    var foot = el('div', 'fp-foot');
-    x.fmeta = meta();
-    foot.append(x.fmeta, h.sourcesLink());
-    plan.append(x.drawing, x.table, foot);
-    x.keyBox = film(el('aside', 'fp-key'), 'floor-key');
-    x.key = F.Key(x.keyBox);
-    fp.append(x.panel, plan, x.keyBox);
-    fl.append(hd, fp);
-    return fl;
-  }
   function renderTable(t, m) {
     clear(t);
     t.append(el('caption', null, m.caption));
@@ -388,90 +141,218 @@
     });
     t.append(thead, tb);
   }
-  function renderFloor(x, vm) {
-    var f = vm.floor, p = vm.panel;
-    txt(x.fTitle, f.title); txt(x.fSub, f.sub);
-    txt(x.fBrand, H().t('app.name'));
-    label(x.tbl, f.tableToggle);
-    txt(x.ph, p.head); txt(x.pdate, p.date);
-    txt(x.rosterK, p.roster.k); setNum(x.rosterV, p.roster.v, x.rosterV.parentNode);
-    txt(x.needK, p.need.k); setNum(x.needV, p.need.v, x.needV.parentNode);
-    x.risk.setAttribute('data-level', p.risk.level);
-    txt(x.riskK, p.risk.k); setNum(x.riskV, p.risk.v, x.risk);
-    x.riskLine.hidden = !p.risk.line; txt(x.riskLine, p.risk.line);
-    var e = vm.effect;
-    x.arrow.hidden = x.pEff.hidden = !e;
-    if (e) { x.pEff.setAttribute('data-level', e.level); x.pEff.setAttribute('data-kind', e.kind); txt(x.pEffK, e.k); setNum(x.pEffV, e.v, x.pEff); }
-    var a = vm.action;
-    x.pAct.hidden = !a.show;
-    if (a.show && !x.pAct.classList.contains('is-busy')) { label(x.pAct, a.label); h.disable(x.pAct, a.why); }
-    x.pStatus.hidden = !a.status; txt(x.pStatus, a.status);
-    x.pNote.hidden = !a.note || !a.show; txt(x.pNote, a.note);
-    x.plan.update(f);
-    x.key.update(f.key2);
-    renderTable(x.table, f.table);
-    setMeta(x.fmeta, f.meta);
+  /* ---------- «الليلة» (v7): the verdict first, the nine shifts, the ward and the two small cards ---------- */
+  function sym(name, cls) {
+    var S = root.TebyanCharts.S;
+    var svg = S('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }, 'ic' + (cls ? ' ' + cls : ''));
+    var P = {
+      sun: [['circle', { cx: 12, cy: 12, r: 4 }], ['path', { d: 'M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41' }]],
+      'user-plus': [['path', { d: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2' }], ['circle', { cx: 9, cy: 7, r: 4 }], ['path', { d: 'M19 8v6M22 11h-6' }]]
+    };
+    (P[name] || []).forEach(function (n) { svg.append(S(n[0], n[1])); });
+    return svg;
+  }
+  function T(key, vars) { return H().t(key, vars); }
+  function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function can(act) { var s = H().session && H().session(); return !!(s && s.acts && s.acts.indexOf(act) >= 0); }
+  function grp(n) { return Number(n).toLocaleString('en-US'); }
+  // the balance chip's level from its text: +n green, −n red, 0 neutral
+  function balLevel(v) {
+    var s = String(v).replace(/[^+−\-0-9]/g, '');
+    return s.charAt(0) === '+' ? 'stable' : s.charAt(0) === '−' || s.charAt(0) === '-' ? 'critical' : 'none';
   }
 
-  /* ---------- the page: the two tabs and the two views ---------- */
   function buildTonight(box) {
-    var x = { view: null };
-    x.tabs = el('div', 'tn-tabs');
-    x.tabs.setAttribute('role', 'tablist');
-    function tab(mode, hook) {
-      var b = film(el('button', 'tn-tab'), hook);
-      b.type = 'button';
-      b.id = 'tn-tab-' + mode;
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-controls', 'tn-panel-' + mode);
-      b.append(el('span'));
-      b.addEventListener('click', function () { if (H().ui().tnView !== mode) { H().ui().tnView = mode; H().render(); } });
-      b.addEventListener('keydown', function (ev) {
-        if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(ev.key) < 0) return;
-        ev.preventDefault();
-        var other = mode === 'dash' ? x.tFloor : x.tDash;
-        other.focus(); other.click();
-      });
-      return b;
-    }
-    x.tDash = tab('dash', 'tn-view-dash'); x.tFloor = tab('floor', 'tn-view-floor');
-    x.tabs.append(x.tDash, x.tFloor);
-    x.pDash = el('section', 'tn-panel'); x.pDash.id = 'tn-panel-dash'; x.pDash.setAttribute('role', 'tabpanel'); x.pDash.setAttribute('aria-labelledby', 'tn-tab-dash');
-    x.pFloor = el('section', 'tn-panel'); x.pFloor.id = 'tn-panel-floor'; x.pFloor.setAttribute('role', 'tabpanel'); x.pFloor.setAttribute('aria-labelledby', 'tn-tab-floor');
-    x.pDash.append(buildDash(x));
-    x.pFloor.append(buildFloor(x));
-    box.append(x.tabs, x.pDash, x.pFloor);
+    var x = {};
+    // 1 · the hero: the verdict; the one primary button sits in it while the roster is short
+    x.hero = h.hero({ photo: 'img/v7/hero-tonight.jpg', title: '', sub: '', level: null });
+    film(x.hero.title, 'tn-answer'); film(x.hero.sub, 'tn-context');
+    x.act = film(btn('btn-go btn-lg tn-go', '', function () { askTonight(x.act); }), 'tn-action');
+    x.act.prepend(sym('user-plus', 'tn-go-ic'));
+    x.status = el('p', 'tn-status'); x.status.setAttribute('role', 'status');
+    x.note = el('p', 'tn-note');
+    // 2 · the nine shifts
+    x.strip = film(el('section', 'tn-strip'), 'strip');
+    x.scroll = el('div', 'tn-strip-scroll'); x.scroll.setAttribute('role', 'group');
+    x.cards = [];
+    x.next = el('a', 'tn-next'); x.next.href = '#/hours72';
+    x.nextT = el('span'); x.next.append(x.nextT, icon('chevron-left', 'tn-chev'));
+    x.strip.append(x.scroll, x.next);
+    // the alerts, one compact line
+    x.al = film(el('div', 'tn-al'), 'tn-banner');
+    x.alT = el('strong', 'tn-al-h'); x.alList = el('div', 'tn-al-list'); x.alMore = el('a', 'tn-al-more');
+    x.al.append(icon('bell', 'tn-al-ic'), x.alT, x.alList, x.alMore);
+    // 3 · the ward (wide)
+    var cols = el('div', 'tn-cols');
+    var ward = film(card('tn-ward'), 'floor');
+    var wh = el('div', 'tn-whead');
+    x.wTitle = el('h2'); x.wPill = el('span', 'tn-wpill');
+    x.tbl = film(btn('btn-sm fp-tbtn', '', function () {
+      x.showTable = !x.showTable;
+      x.tbl.setAttribute('aria-pressed', String(x.showTable));
+      x.table.hidden = !x.showTable; x.drawing.hidden = x.showTable;
+    }, 'rows-3'), 'floor-toggle');
+    x.tbl.setAttribute('aria-pressed', 'false');
+    var wt = el('div', 'tn-wt'); wt.append(icon('bed-double', 'tn-ch-ic'), x.wTitle);
+    wh.append(wt, x.wPill, x.tbl);
+    x.drawing = el('div', 'fp-drawing');
+    x.plan = F.Plan(x.drawing);
+    x.table = el('table', 'fp-table'); x.table.hidden = true;
+    x.keyBox = film(el('aside', 'fp-key'), 'floor-key');
+    x.key = F.Key(x.keyBox);
+    var foot = el('div', 'fp-foot'); x.fmeta = meta(); foot.append(x.fmeta, h.sourcesLink());
+    ward.append(wh, x.drawing, x.table, x.keyBox, foot);
+    // 3 · the narrow side: the 2,000 nights, why, and (roster enough) the request card
+    var side = el('div', 'tn-side');
+    x.nights = film(card('tn-sidec'), 'dist');
+    x.nh = head2('', 'calendar');
+    x.dots = film(el('div', 'tn-dots'), 'tn-hist'); x.dots.setAttribute('role', 'img');
+    for (var i = 0; i < 100; i++) x.dots.append(el('i', 'tn-dot'));
+    x.big = film(el('b', 'tn-big num'), 'tn-risk'); x.big.dir = 'ltr';
+    var nrow = el('div', 'tn-nrow'); nrow.append(x.dots, x.big);
+    x.nLine = el('p', 'tn-nline');
+    x.nights.append(x.nh.root, x.nLine, nrow);
+    x.whyC = film(card('tn-sidec'), 'why-panel');
+    x.wh = head2('', 'info');
+    x.eq = film(el('div', 'tn-eq'), 'tn-sankey');
+    x.eqVs = el('p', 'tn-nline');
+    x.whyC.append(x.wh.root, x.eq, x.eqVs);
+    x.askC = el('div', 'tn-askc');
+    side.append(x.nights, x.whyC, x.askC);
+    cols.append(ward, side);
+    box.append(x.hero.root, x.strip, x.al, cols);
     return x;
   }
-  function renderTonight(x, vm) {
-    x.tabs.setAttribute('aria-label', vm.tabs.label);
-    [[x.tDash, 'dash', vm.tabs.dash], [x.tFloor, 'floor', vm.tabs.floor]].forEach(function (t) {
-      var on = vm.view === t[1];
-      t[0].setAttribute('aria-selected', String(on));
-      t[0].tabIndex = on ? 0 : -1;
-      txt(t[0].firstChild, t[2]);
-    });
-    var moved = x.view !== vm.view;
-    // the tabs sit in the shown view's own header row (the target images have no tab bar); focus follows them
-    var slot = vm.view === 'floor' ? x.fTabSlot : x.tabSlot;
-    if (x.tabs.parentNode !== slot) {
-      var had = x.tabs.contains(document.activeElement);
-      slot.append(x.tabs);
-      if (had) (vm.view === 'floor' ? x.tFloor : x.tDash).focus({ preventScroll: true });
+
+  function renderStrip(x, vm) {
+    var ht = vm.heat;
+    var nur = byId(ht.rows, 'nurses'), rsk = byId(ht.rows, 'risk');
+    x.scroll.setAttribute('aria-label', T('tn.v7.strip.aria'));
+    txt(x.nextT, T('tn.v7.next72'));
+    if (x.cards.length !== ht.cols.length) {
+      clear(x.scroll); x.cards = [];
+      ht.cols.forEach(function () {
+        var b = el('button', 'tn-sc'); b.type = 'button';
+        var k = { root: b, day: el('span', 'tn-sc-day'), time: el('span', 'tn-sc-time v'), ic: el('span', 'tn-sc-ic'), risk: el('b', 'tn-sc-risk num'), bal: el('span', 'tn-sc-bal'), tag: el('span', 'tn-sc-tag'), icKind: null, k: 0 };
+        k.time.dir = 'ltr'; k.risk.dir = 'ltr'; k.bal.dir = 'ltr';
+        b.append(k.day, k.time, k.ic, k.tag, k.risk, k.bal);
+        b.addEventListener('click', function () { open72(k.k); });
+        x.cards.push(k); x.scroll.append(b);
+      });
     }
-    x.pDash.hidden = vm.view !== 'dash';
-    x.pFloor.hidden = vm.view !== 'floor';
-    x.view = vm.view;
-    // both views stay current, so a switch shows the latest state at once
-    renderDash(x, vm);
-    renderFloor(x, vm);
-    // the fan measures its box: draw it again once its view is on screen
-    if (moved && vm.view === 'dash') x.fan.refresh();
+    ht.cols.forEach(function (c, i) {
+      var k = x.cards[i], rc = rsk.cells[i], nc = nur.cells[i];
+      k.k = c.k;
+      k.root.setAttribute('data-level', rc.level || 'none');
+      k.root.classList.toggle('is-tonight', !!c.tonight);
+      if (c.tonight) k.root.setAttribute('aria-current', 'true'); else k.root.removeAttribute('aria-current');
+      k.root.title = ht.open;
+      k.root.setAttribute('aria-label', T('tn.v7.card.aria', { when: c.when, risk: rc.v, bal: nc.v }));
+      txt(k.day, c.day); txt(k.time, c.start);
+      var kind = c.start === '23:00' ? 'moon' : 'sun';
+      if (k.icKind !== kind) { clear(k.ic); k.ic.append(kind === 'moon' ? icon('moon') : sym('sun')); k.icKind = kind; }
+      txt(k.tag, T('tn.v7.tonight')); k.tag.setAttribute('aria-hidden', 'true');
+      txt(k.risk, rc.v); txt(k.bal, nc.v);
+      k.bal.setAttribute('data-level', balLevel(nc.v));
+    });
+  }
+
+  function renderAlerts(x, vm) {
+    var al = vm.alerts;
+    var sig = al.rows.map(function (r) { return r.id + r.level + r.title; }).join('|');
+    x.al.hidden = !al.rows.length;
+    if (!al.rows.length) return;
+    txt(x.alT, al.title);
+    if (x.al._sig !== sig) {
+      x.al._sig = sig;
+      clear(x.alList);
+      al.rows.forEach(function (r) {
+        var a = el(r.href ? 'a' : 'span', 'tn-alc');
+        if (r.href) a.href = r.href;
+        a.setAttribute('data-level', r.level);
+        a.append(el('span', 'tn-alc-t', r.title), el('span', 'tn-alc-p', r.pill));
+        x.alList.append(a);
+      });
+    }
+    x.alMore.hidden = !al.more;
+    if (al.more) { txt(x.alMore, al.more.text); if (al.more.href) x.alMore.href = al.more.href; else x.alMore.removeAttribute('href'); }
+  }
+
+  function renderTonight(x, vm) {
+    var hd = vm.head, a = vm.action, need = !!hd.need;
+    var kr = byId(vm.kpis, 'risk'), ko = byId(vm.kpis, 'occ');
+    var riskTxt = kr ? kr.v : '—';
+    // the hero: the verdict, its numbers, its level
+    x.hero.set({
+      photo: 'img/v7/hero-tonight.jpg',
+      title: need ? (hd.answer || T('tn.v7.short')) : T('tn.v7.enough'),
+      sub: T('tn.v7.hero.sub', { risk: riskTxt, roster: vm.panel.roster.v, need: vm.panel.need.v, occ: ko && ko.sub ? ko.sub : '—' }),
+      level: hd.level
+    });
+    if (hd.stale) { x.fresh = x.fresh || el('span', 'tn-fresh is-stale'); txt(x.fresh, hd.fresh); x.hero.sub.append(' · ', x.fresh); }
+    // the one primary button: in the hero while the roster is short, in its own card otherwise
+    var host = need ? x.hero.acts : x.askC;
+    if (x.act.parentNode !== host) {
+      var had = document.activeElement === x.act;
+      host.append(x.act, x.status, x.note);
+      if (had) x.act.focus({ preventScroll: true });
+    }
+    x.askC.hidden = need;
+    x.askC.classList.toggle('card', !need);
+    var open = a.stage !== 'none';
+    var showAct = need ? a.show : !open;
+    x.act.hidden = !showAct;
+    if (showAct && !x.act.classList.contains('is-busy')) {
+      label(x.act, T('tn.v7.ask'));
+      h.disable(x.act, need ? a.why : (can('requests:create') ? null : T('dc.why.role', { role: T('role.icu.short') })));
+    }
+    var st = open ? a.status : null;
+    x.status.hidden = !st; txt(x.status, st || '');
+    x.note.hidden = !(need && a.show && a.note); txt(x.note, need && a.show ? a.note : '');
+    renderStrip(x, vm);
+    renderAlerts(x, vm);
+    // the ward
+    var f = vm.floor;
+    var withNurse = f.beds.filter(function (b) { return b.cover === 'covered'; }).length;
+    var occN = f.beds.filter(function (b) { return b.occ; }).length;
+    txt(x.wTitle, T('tn.v7.ward'));
+    txt(x.wPill, T('tn.v7.ward.pill', { n: withNurse, occ: occN }));
+    label(x.tbl, f.tableToggle);
+    x.plan.update(f); x.key.update(f.key2); renderTable(x.table, f.table); setMeta(x.fmeta, f.meta);
+    // the 2,000 nights: a hundred dots, the share that needs more than the staffed beds
+    var hs = vm.hist, hh = hs.hist || { min: 0, counts: [] }, total = 0, over = 0;
+    hh.counts.forEach(function (v, i) { total += v; if (hh.min + i > hs.staffed) over += v; });
+    var share = total > 0 ? Math.round(over / total * 100) : Math.round(vm.panel.risk.odds || 0);
+    var dots = x.dots.children;
+    for (var i = 0; i < dots.length; i++) dots[i].classList.toggle('on', i < share);
+    x.dots.setAttribute('aria-label', hs.aria);
+    x.nights.setAttribute('data-level', hs.level);
+    txt(x.nh.title, T('tn.v7.nights', { n: grp(total || 2000) }));
+    txt(x.nLine, T('tn.v7.nights.line', { short: grp(over), total: grp(total), beds: hs.staffed }));
+    txt(x.big, riskTxt);
+    // why: the expected beds as an equation, against the staffed beds
+    var sk = vm.sankey;
+    x.whyC.hidden = !sk.ok;
+    if (sk.ok) {
+      txt(x.wh.title, T('tn.v7.why'));
+      var terms = [byId(sk.items, 'routine'), byId(sk.items, 'current')].filter(Boolean).concat(sk.items.filter(function (t) { return t.id !== 'routine' && t.id !== 'current'; }));
+      var sig = sk.total.v + '|' + terms.map(function (t) { return t.k + t.v; }).join('|');
+      if (x.eq._sig !== sig) {
+        x.eq._sig = sig;
+        clear(x.eq);
+        var chip = function (cls, k, v) { var c = el('span', 'tn-eq-c ' + cls); if (k) c.append(el('span', 'tn-eq-k', k)); var b = el('b', 'num', v); b.dir = 'ltr'; c.append(b); return c; };
+        x.eq.append(chip('is-total', sk.total.unit, sk.total.v), el('span', 'tn-eq-op', '='));
+        terms.forEach(function (t, j) { if (j) x.eq.append(el('span', 'tn-eq-op', '+')); x.eq.append(chip('', t.k, t.v)); });
+      }
+      txt(x.eqVs, T('tn.v7.why.vs', { beds: hs.staffed }));
+    }
   }
 
   page('tonight', {
-    build: function (main) { var box = el('div', 'tn'); main.append(box); return { box: box }; },
+    build: function (main) { var box = el('div', 'tn tn-v7'); main.append(box); return { box: box }; },
     render: function (refs, vm) {
+      // the two tabs are gone (the ward is on the main view); a stale «توزيع الأسرّة» state goes back to the dash
+      if (vm && vm.view === 'floor' && H().ui) { H().ui().tnView = 'dash'; setTimeout(function () { H().render(); }, 0); }
       var b = guard(refs, vm, buildTonight);
       if (b) renderTonight(b, vm);
     }

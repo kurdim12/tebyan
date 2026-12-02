@@ -1,0 +1,45 @@
+/* v7 (Thu 3/12): the photo hero of «نداء جديد», «الليلة», «ماذا لو» and «الشبكة», shared by the four pages.
+   The photo fills the band; a petrol shade under the words keeps them readable. It is an element at 0.82 opacity,
+   because the console's CSS uses tokens only: no colour literals, no gradients, no text shadows. The caption under
+   the photo says it is AI-generated. Type sizes stay on the Swiss scale (12 · 14 · 16 · 20 · 28 · 40), radius 16 at
+   most.
+
+   Markup each page builds (V7 helper in view.js: V.hero(opts)):
+   <section class="v7-hero" data-level="stable|warning|critical">
+     <img class="v7-hero-img" alt="">          the photo (img/v7/hero-<page>.jpg); hidden if it fails to load
+     <div class="v7-hero-shade"></div>
+     <div class="v7-hero-body">
+       <h1 class="v7-hero-title">…</h1>
+       <p class="v7-hero-sub">…</p>
+       <div class="v7-hero-acts">…</div>      optional: pills, the primary button
+     </div>
+     <p class="v7-hero-cap">صورة مولّدة بالذكاء الاصطناعي</p>
+   </section> */
+.v7-hero { position: relative; display: flex; align-items: center; min-height: 232px; border-radius: 16px; overflow: hidden; background: var(--petrol); color: var(--white); isolation: isolate; }
+/* the photo sits on the end side (left in Arabic), as in the design; the words sit on the petrol start side, and the
+   shade overlaps the photo's inner edge a little so the two meet softly without a gradient */
+.v7-hero-img { position: absolute; inset-block: 0; inset-inline-end: 0; width: 62%; height: 100%; object-fit: cover; object-position: 50% 55%; z-index: -2; }
+.v7-hero-img[hidden] { display: none; }
+.v7-hero-shade { position: absolute; inset-block: 0; inset-inline-start: 0; width: 46%; background: var(--petrol); opacity: 0.9; z-index: -1; }
+.v7-hero-body { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 60%; padding: var(--sp-4) var(--sp-5); padding-inline-start: calc(var(--sp-5) + 12px); }
+.v7-hero-body::before { content: ""; position: absolute; inset-inline-start: var(--sp-4); inset-block: var(--sp-4); width: 5px; border-radius: 3px; background: var(--teal); }
+.v7-hero[data-level="stable"] .v7-hero-body::before { background: var(--stable); }
+.v7-hero[data-level="warning"] .v7-hero-body::before { background: var(--warning); }
+.v7-hero[data-level="critical"] .v7-hero-body::before { background: var(--critical); }
+.v7-hero-title { margin: 0; font-size: 40px; font-weight: 700; line-height: 1.2; color: var(--white); }
+.v7-hero-sub { margin: 0; font-size: 20px; font-weight: 500; line-height: 1.5; color: var(--on-petrol); }
+.v7-hero-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.v7-hero-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border-radius: 4px; border: 1px solid var(--on-petrol); color: var(--white); font-size: 14px; font-weight: 600; }
+.v7-hero-cap { position: absolute; inset-block-end: 8px; inset-inline-end: 12px; margin: 0; padding: 2px 8px; border-radius: 4px; background: var(--petrol); color: var(--on-petrol); font-size: 12px; }
+/* the two honesty pills of the map (fix item 1): the real map in teal, the simulated numbers in amber */
+.v7-pill-real { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 10px; border-radius: 4px; border: 1px solid var(--teal); background: var(--teal-tint); color: var(--teal-deep); font-size: 12px; font-weight: 600; }
+.v7-pill-sim { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 10px; border-radius: 4px; border: 1px solid var(--warning); background: var(--surface); color: var(--petrol); font-size: 12px; font-weight: 600; }
+@media (max-width: 860px) {
+  .v7-hero { min-height: 188px; }
+  .v7-hero-img { width: 100%; }
+  .v7-hero-shade { width: 100%; opacity: 0.78; }
+  .v7-hero-body { max-width: none; padding: var(--sp-4); padding-inline-start: calc(var(--sp-4) + 16px); }
+  .v7-hero-body::before { inset-inline-start: var(--sp-3); }
+  .v7-hero-title { font-size: 28px; }
+  .v7-hero-sub { font-size: 16px; }
+}

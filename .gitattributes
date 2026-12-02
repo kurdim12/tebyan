@@ -1,0 +1,3 @@
+# Keep these bytes exactly as committed: tests/fix-s1.test.js pins the sha256 of tests/lock.json, and a
+# Windows checkout with core.autocrlf would otherwise add CRs and change the hash.
+tests/lock.json -text

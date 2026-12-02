@@ -25,6 +25,7 @@ const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inl
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json; charset=utf-8', '.ico': 'image/x-icon',
+  '.jpg': 'image/jpeg',   // v7 (Thu 3/12): the hero photos and the drawn Amman map in console/img/v7/
   '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.mp4': 'video/mp4', '.webm': 'video/webm',
   // fix plan §1.7: the last check's report (console/test-report.txt, written by tools/checkpoint.js)
   '.txt': 'text/plain; charset=utf-8'
@@ -57,7 +58,7 @@ Object.assign(ROUTES, {
 // receiverMax(prefix): the highest S, L or C number the receiver has seen, so ids continue after a restart.
 // testFullState (tests only; production, the stage and the cloud never pass it): a session with no role gets the
 // whole state instead of the frame, so the older tests keep reading everything.
-function createApi({ state, feed, consoleDir, mllpPort, receiverMax, log, cloud = false, testFullState = false }) {
+function createApi({ state, feed, consoleDir, mllpPort, receiverMax, receiverReset, log, cloud = false, testFullState = false }) {
   const clients = new Set();
   const sessions = createSessions({ cloud });
   const sessionView = (s) => sessions.view(s, { cloud, mllp: cloud ? null : '127.0.0.1:' + mllpPort() });
@@ -522,7 +523,7 @@ function createApi({ state, feed, consoleDir, mllpPort, receiverMax, log, cloud 
         }
       }
       if (rawPath === '/feed/reconnect') state.setFeed(true);
-      else { state.reset(); state.recompute('reset'); }
+      else { if (receiverReset) receiverReset(); state.reset(); state.recompute('reset'); }
       return sendJson(res, 200, { ok: true });
     }
     return fail(res, 404, 'غير موجود.');

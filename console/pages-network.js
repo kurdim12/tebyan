@@ -159,7 +159,7 @@
     var box = card('nb-np decide' + (m.kind === 'decided' ? ' is-decided' : ''));   // «.decide .acts .btn-go» presses yes (the film)
     box.setAttribute('data-film', 'net-proposal');
     var hh = el('div', 'nb-np-h');
-    hh.append(h.icon('arrow-left-right', 'nb-hic'), el('h2', 'card-t', m.kind === 'none' ? c.T('nb.np.empty') : m.title));
+    hh.append(h.icon('arrow-left-right', 'nb-hic'), el('h2', 'card-t', m.kind === 'none' ? c.T('nw.v7.none') : m.title));
     box.append(hh);
     var follow = function () { return btn('btn-quiet btn-sm nb-all', c.T('nb.np.follow'), function () { H().nav('transfers'); }, 'arrow-left-right'); };
     if (m.kind === 'decided') {
@@ -171,7 +171,7 @@
       return box;
     }
     if (m.kind !== 'proposal') {
-      box.append(el('p', 'nb-np-none', m.none), el('p', 'tm', m.noneWhy));
+      box.append(el('p', 'tm', m.noneWhy));
       if (m.last) box.append(el('p', 'nb-np-last', m.last), follow());
       return box;
     }
@@ -189,25 +189,168 @@
     return box;
   }
 
+
+  /* ---------- v7: the real map of Amman, the real routes, one card per hospital ---------- */
+  var geo = null, geoState = 'idle';            // network-map.json, fetched once
+  var selH = 0;                                 // the selected time: 0 now, 1 +24, 2 +48, 3 +72
+  // each card's top-left corner in % of the map box (A and B sit 90 px apart: opposite sides)
+  var CARD_AT = { A: [76, 53], B: [47, 70], C: [75.5, 8], D: [41, 31], E: [40, 2], F: [2, 47] };
+  var CARD_W = 24, CARD_H = 26;                 // the space a card takes, in % of the box (for the place labels)
+  function loadGeo(again) {
+    if (geoState !== 'idle') return;
+    geoState = 'loading';
+    if (typeof fetch !== 'function') { geoState = 'failed'; return; }
+    fetch('img/v7/map/network-map.json').then(function (r) { if (!r.ok) throw new Error('map'); return r.json(); })
+      .then(function (j) { geo = j; geoState = 'ready'; again(); }, function () { geoState = 'failed'; again(); });
+  }
+  function levelOf(band) { return band === 'room' ? 'room' : band === 'tight' ? 'tight' : 'short'; }
+
+  function mapSvg(g, selfId) {
+    var svg = S('svg', { viewBox: '0 0 ' + g.width + ' ' + g.height, 'aria-hidden': 'true', focusable: 'false', preserveAspectRatio: 'none' }, 'nw-svg');
+    var routes = S('g', null, 'nw-routes');
+    Object.keys(g.routes).forEach(function (id) {
+      var pts = g.routes[id].path.map(function (p) { return p[0] + ',' + p[1]; }).join(' ');
+      var pl = S('polyline', { points: pts }, 'nw-route');
+      pl.setAttribute('data-hosp', id);
+      routes.append(pl);
+    });
+    svg.append(routes);
+    Object.keys(g.hospitals).forEach(function (id) {
+      var p = g.hospitals[id], self = id === selfId, r = self ? 30 : 17, k = r * 0.55;
+      var m = S('g', null, 'nw-mk' + (self ? ' is-self' : ''));
+      m.setAttribute('data-hosp', id);
+      m.append(S('circle', { cx: p.x, cy: p.y, r: r }, 'nw-mk-c'),
+        S('path', { d: 'M' + (p.x - k) + ' ' + p.y + ' H' + (p.x + k) + ' M' + p.x + ' ' + (p.y - k) + ' V' + (p.y + k) }, 'nw-mk-p'));
+      svg.append(m);
+    });
+    return svg;
+  }
+  // neighbourhood names: suburb and quarter only, the UI language, at most 18, 120 px apart and clear of markers and cards
+  function placeLabels(g, lang) {
+    var out = [], far = function (a, b) { return Math.hypot(a.x - b.x, a.y - b.y) >= 120; };
+    var anchors = Object.keys(g.hospitals).map(function (id) { return g.hospitals[id]; });
+    var boxes = Object.keys(CARD_AT).map(function (id) {
+      return { x0: CARD_AT[id][0] / 100 * g.width, x1: (CARD_AT[id][0] + CARD_W) / 100 * g.width, y0: CARD_AT[id][1] / 100 * g.height, y1: (CARD_AT[id][1] + CARD_H) / 100 * g.height };
+    });
+    (g.places || []).forEach(function (p) {
+      if (out.length >= 18 || (p.kind !== 'suburb' && p.kind !== 'quarter')) return;
+      var name = lang === 'ar' ? p.ar : p.en;
+      if (!name) return;
+      var near = function (q) { return !far(p, q); };
+      if (anchors.some(near) || out.some(near)) return;
+      if (boxes.some(function (b) { return p.x > b.x0 - 60 && p.x < b.x1 + 60 && p.y > b.y0 - 30 && p.y < b.y1 + 30; })) return;
+      out.push({ x: p.x, y: p.y, name: name });
+    });
+    return out;
+  }
+
+  function hospCard(r, raw, sel, c, pos) {
+    var cell = r.cells[sel] || r.cells[0], lv = levelOf(cell.band);
+    var box = el('article', 'nw-card nw-lv-' + lv + (r.self ? ' is-self' : ''));
+    box.setAttribute('data-film', 'nw-card-' + r.id);
+    box.setAttribute('data-hosp', r.id);
+    if (pos) { box.style.setProperty('--x', pos[0] + '%'); box.style.setProperty('--y', pos[1] + '%'); }
+    var hd = el('div', 'nw-card-h');
+    hd.append(el('strong', 'nw-card-n', r.name));
+    hd.append(el('span', 'nw-card-s tm', r.self ? c.T('nw.v7.self') : c.T('nw.v7.drive', { m: r.travel })));
+    box.append(hd);
+    var mid = el('div', 'nw-card-m');
+    var cap = el('span', 'nw-card-c tm', c.T('nw.v7.capocc', { cap: c.ltr(String(raw.capacity)), occ: c.ltr(String(raw.census_now)) }));
+    var big = el('div', 'nw-card-b');
+    big.append(h.ltr(cell.text, 'nw-big'), el('span', 'nw-card-f tm', c.T('nw.v7.free')));
+    mid.append(cap, big);
+    box.append(mid);
+    var row = el('div', 'nw-cells');
+    r.cells.forEach(function (x, i) {
+      var cc = el('span', 'nw-cell nw-lv-' + levelOf(x.band) + (i === sel ? ' is-sel' : ''));
+      cc.append(h.ltr(x.text, 'nw-cell-v'), el('span', 'nw-cell-l', c.T('nb.net.col.' + x.key)));
+      row.append(cc);
+    });
+    box.append(row);
+    return box;
+  }
+
+  function mapSection(mx, net, c, rerender) {
+    var sec = el('div', 'nw-main');
+    var stage = el('div', 'nw-stage');
+    var box = el('div', 'nw-mapbox');
+    box.setAttribute('dir', 'ltr');
+    var g = geo;
+    var img = el('img', 'nw-img'); img.src = 'img/v7/map/amman-map.jpg'; img.alt = c.T('nw.v7.mapAlt');
+    if (g) { img.width = g.width; img.height = g.height; }
+    box.append(img);
+    var self = mx.rows.filter(function (r) { return r.self; })[0];
+    if (g) {
+      box.append(mapSvg(g, self ? self.id : 'A'));
+      placeLabels(g, c.lang).forEach(function (p) {
+        var s = el('span', 'nw-place', p.name);
+        s.style.setProperty('--x', (p.x / g.width * 100) + '%'); s.style.setProperty('--y', (p.y / g.height * 100) + '%');
+        s.setAttribute('dir', c.lang === 'ar' ? 'rtl' : 'ltr');
+        box.append(s);
+      });
+    } else if (geoState === 'loading') box.append(el('p', 'nw-loading tm', c.T('nw.v7.loading')));
+    stage.append(box);
+    var cards = el('div', 'nw-cards' + (g ? '' : ' is-flat'));
+    cards.setAttribute('dir', document.documentElement.dir || 'rtl');
+    var byId = {};
+    net.hospitals.forEach(function (x) { byId[x.id] = x; });
+    mx.rows.slice().sort(function (a, b) { return a.order - b.order; }).forEach(function (r) {
+      cards.append(hospCard(r, byId[r.id] || {}, selH, c, g ? CARD_AT[r.id] : null));
+    });
+    stage.append(cards);
+    sec.append(stage);
+
+    var tm = el('div', 'nw-time');
+    tm.append(el('span', 'nw-time-l', c.T('nw.v7.timeLbl')));
+    tm.append(NB().ui.radioGroup(c.T('nw.v7.timeLbl'), mx.cols.map(function (k, i) { return { value: i, text: k.label }; }), selH, function (i) { selH = i; rerender(); }, 'nw-seg'));
+    var lg = el('p', 'nw-legend');
+    ['room', 'tight', 'short'].forEach(function (k) { var i = el('span', 'nw-li'); i.append(el('i', 'nw-sw nw-lv-' + k), el('span', null, c.T('nb.net.band.' + k))); lg.append(i); });
+    tm.append(lg);
+    sec.append(tm, el('p', 'nw-attr tm', c.T('nw.v7.attr')));
+    return sec;
+  }
+
+  function nearCard(mx, c, selfName) {
+    var box = card('nw-near');
+    box.append(el('h2', 'card-t', c.T('nw.v7.near')), el('p', 'tm nw-near-s', c.T('nw.v7.nearSub', { from: selfName })));
+    var ul = el('ol', 'nw-near-l');
+    mx.rows.slice().sort(function (a, b) { return (a.travel - b.travel) || (a.order - b.order); }).forEach(function (r) {
+      var cell = r.cells[selH] || r.cells[0];
+      var li = el('li', 'nw-near-i' + (cell.v !== null && cell.v > 0 ? '' : ' is-zero') + (r.self ? ' is-self' : ''));
+      li.append(el('span', 'nw-near-n', r.name), el('span', 'nw-near-t tm', r.self ? c.T('nw.v7.self') : r.travelText), h.ltr(cell.text, 'nw-near-v nw-lv-' + levelOf(cell.band)));
+      ul.append(li);
+    });
+    box.append(ul);
+    return box;
+  }
+
   V.page('network', {
     build: function (main) {
       var head = h.pageHead(main, 'network');
+      head.classList.add('nw-head');
+      var pills = el('div', 'nw-pills');
+      pills.append(el('span', 'v7-pill-real'), el('span', 'v7-pill-sim'));
+      head.firstChild.append(pills);
       var b = el('div'); b.style.display = 'contents'; main.append(b);
-      return { box: b, h1: head.querySelector('h1'), purpose: head.querySelector('p') };
+      return { box: b, h1: head.querySelector('h1'), purpose: head.querySelector('p'), pills: pills };
     },
     render: function (refs, vm) {
       var b = h.guard(refs, netGate(vm, H().state()), function (bx) {
         var x = {};
-        var row = el('div', 'grid12 nb-row nb-s4');
-        x.tbl = card('c8 nb-netcard');
+        x.v7 = el('div', 'nw-grid');
+        x.mapcol = el('div', 'nw-mapcol');
+        x.side = el('div', 'nw-side stack');
+        x.v7.append(x.mapcol, x.side);
+        x.tbl = card('nb-netcard');
         x.tt = el('div');
         x.key = el('div');
         x.foot = el('div');
         x.kr = el('div', 'nb-net-row');
         x.kr.append(x.key, x.foot);
         x.tbl.append(x.tt, x.kr);
-        x.side = el('div', 'c4 stack nb-side');
-        row.append(x.tbl, x.side);
+        x.det = el('details', 'nw-det nb-s4');
+        x.det.append(el('summary'), x.tbl);
+        x.det.addEventListener('toggle', function () { drawArrow(lastInner); });
         x.ch = card('nb-netcharts');
         x.ch.setAttribute('data-film', 'net-charts');
         x.chh = h.cardHead('', '');
@@ -216,28 +359,33 @@
         x.alt = el('p', 'tm small-note');
         x.ch.append(x.chh.root, x.leg, x.grid, x.alt);
         x.ems = el('p', 'note-dashed');
-        bx.append(row, x.ch, x.ems);
+        bx.append(x.v7, x.det, x.ch, x.ems);
         return x;
       });
       if (!b) return;
       var st = H().state(), net = st.network, c = C(), N = NB(), U = N.ui;
       if (!net) { txt(b.ems, c.T('state.notYet')); return; }
       var mx = N.netMatrix(st, c, sortBy);
-      if (refs.h1) txt(refs.h1, c.T('nb.net.h1'));
-      if (refs.purpose) txt(refs.purpose, c.T('nb.net.purpose', { n: c.num(mx.count) }));
+      if (refs.h1) txt(refs.h1, c.T('nw.v7.h1'));
+      if (refs.purpose) txt(refs.purpose, c.T('nw.v7.sub', { n: c.num(mx.count) }));
+      if (refs.pills) { txt(refs.pills.firstChild, c.T('nw.v7.pillReal')); txt(refs.pills.lastChild, c.T('nw.v7.pillSim')); }
+      txt(b.det.firstChild, c.T('nw.v7.details'));
       txt(b.chh.title, c.T('nb.net.charts'));
       txt(b.chh.sub, c.T('nb.net.chartsSub'));
       txt(b.alt, c.T('nb.net.alt'));
       txt(b.ems, c.T('net.ems'));
       var pm = N.proposal(st, H().session(), c, recentId);
       var rerender = function () { refs.sig = null; H().render(); };
-      if (U.same(refs, 'sig', [mx, pm, c.lang, sortBy, st.times, document.documentElement.dir])) { drawArrow(lastInner); return; }
+      loadGeo(rerender);
+      if (U.same(refs, 'sig', [mx, pm, c.lang, sortBy, selH, geoState, st.times, document.documentElement.dir])) { drawArrow(lastInner); return; }
+      var self = mx.rows.filter(function (r) { return r.self; })[0];
+      U.keepFocus(b.mapcol, function () { clear(b.mapcol); b.mapcol.append(mapSection(mx, net, c, rerender)); });
       var t = null;
       U.keepFocus(b.tt, function () { clear(b.tt); t = netMatrixTable(mx, c, rerender); b.tt.append(t.root); });
       lastInner = t ? t.inner : null;
       clear(b.key); b.key.append(netKey(c));
       clear(b.foot); b.foot.append(U.footnote(st));
-      U.keepFocus(b.side, function () { clear(b.side); b.side.append(proposalCard(pm, c)); });
+      U.keepFocus(b.side, function () { clear(b.side); b.side.append(nearCard(mx, c, self ? self.name : ''), proposalCard(pm, c)); });
       var later = root.requestAnimationFrame || function (fn) { setTimeout(fn, 16); };
       later(function () { drawArrow(lastInner); });
       clear(b.leg);

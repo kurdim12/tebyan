@@ -8,8 +8,8 @@
     "scenario": "2026-11-26T09:30:00+03:00",
     "scenario_label_ar": "وقت السيناريو: الخميس 26/11 · 09:30",
     "scenario_label_en": "Scenario time: Thu 26/11 · 09:30",
-    "engine_run_at": "2026-12-02T13:21:13+03:00",
-    "data_at": "2026-12-02T13:21:13+03:00",
+    "engine_run_at": "2026-12-03T00:14:55+03:00",
+    "data_at": "2026-12-03T00:14:55+03:00",
     "tonight_label_ar": "الليلة · الخميس 26/11",
     "tonight_label_en": "Tonight · Thu 26/11"
   },
@@ -40,8 +40,8 @@
   },
   "feed": {
     "connected": true,
-    "changed_at": "2026-12-02T13:21:13+03:00",
-    "last_message_at": "2026-12-02T13:21:13+03:00",
+    "changed_at": "2026-12-03T00:14:55+03:00",
+    "last_message_at": "2026-12-03T00:14:55+03:00",
     "stale": false,
     "updated_clock": "09:30",
     "reason_ar": null,
@@ -50,7 +50,7 @@
   "stop_message_ar": null,
   "stop_message_en": null,
   "forecast": {
-    "computed_at": "2026-12-02T13:21:13+03:00",
+    "computed_at": "2026-12-03T00:14:55+03:00",
     "ms": 15,
     "futures": 2000,
     "level": 0.8,
@@ -2395,8 +2395,8 @@
       "p_now": 27.4,
       "p_prev": 29.9,
       "p_planned": 27.4,
-      "triggered_at": "2026-12-02T13:21:13+03:00",
-      "updated_at": "2026-12-02T13:21:13+03:00",
+      "triggered_at": "2026-12-03T00:14:55+03:00",
+      "updated_at": "2026-12-03T00:14:55+03:00",
       "closed_at": null,
       "owner_role": "nursing",
       "acked": null,
@@ -2404,17 +2404,17 @@
       "cause_en": "OR list L001 · 4 operations",
       "history": [
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 34.8,
           "status": "new"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 29.9,
           "status": "falling"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 27.4,
           "status": "falling"
         }
@@ -2425,7 +2425,7 @@
       "p_short": 27.4,
       "threshold": 25,
       "to": "nursing",
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "at_clock": "09:30",
       "cause": "S001",
       "acked_at": null,
@@ -2444,8 +2444,8 @@
       "p_now": 27.1,
       "p_prev": 32.2,
       "p_planned": 27.1,
-      "triggered_at": "2026-12-02T13:21:13+03:00",
-      "updated_at": "2026-12-02T13:21:13+03:00",
+      "triggered_at": "2026-12-03T00:14:55+03:00",
+      "updated_at": "2026-12-03T00:14:55+03:00",
       "closed_at": null,
       "owner_role": "nursing",
       "acked": null,
@@ -2453,17 +2453,17 @@
       "cause_en": "OR list L001 · 4 operations",
       "history": [
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 40.4,
           "status": "new"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 32.2,
           "status": "falling"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 27.1,
           "status": "falling"
         }
@@ -2474,7 +2474,7 @@
       "p_short": 27.1,
       "threshold": 25,
       "to": "nursing",
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "at_clock": "09:30",
       "cause": "S001",
       "acked_at": null,
@@ -2493,8 +2493,8 @@
       "p_now": 51.9,
       "p_prev": 60.3,
       "p_planned": 51.9,
-      "triggered_at": "2026-12-02T13:21:13+03:00",
-      "updated_at": "2026-12-02T13:21:13+03:00",
+      "triggered_at": "2026-12-03T00:14:55+03:00",
+      "updated_at": "2026-12-03T00:14:55+03:00",
       "closed_at": null,
       "owner_role": "nursing",
       "acked": null,
@@ -2502,22 +2502,22 @@
       "cause_en": "Call S001 · Fire · 6 injured",
       "history": [
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 35.6,
           "status": "new"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 71.8,
           "status": "rising"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 60.3,
           "status": "falling"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 51.9,
           "status": "falling"
         }
@@ -2528,7 +2528,7 @@
       "p_short": 51.9,
       "threshold": 40,
       "to": "nursing",
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "at_clock": "09:30",
       "cause": "S001",
       "acked_at": null,
@@ -2547,21 +2547,21 @@
       "p_now": 19.1,
       "p_prev": 31.1,
       "p_planned": 19.1,
-      "triggered_at": "2026-12-02T13:21:13+03:00",
-      "updated_at": "2026-12-02T13:21:13+03:00",
-      "closed_at": "2026-12-02T13:21:13+03:00",
+      "triggered_at": "2026-12-03T00:14:55+03:00",
+      "updated_at": "2026-12-03T00:14:55+03:00",
+      "closed_at": "2026-12-03T00:14:55+03:00",
       "owner_role": "nursing",
       "acked": null,
       "cause_ar": "نداء حريق S001 · 6 مصابين",
       "cause_en": "Call S001 · Fire · 6 injured",
       "history": [
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 31.1,
           "status": "new"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 19.1,
           "status": "closed"
         }
@@ -2572,7 +2572,7 @@
       "p_short": 19.1,
       "threshold": 25,
       "to": "nursing",
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "at_clock": "09:30",
       "cause": "S001",
       "acked_at": null,
@@ -2591,21 +2591,21 @@
       "p_now": 11.8,
       "p_prev": 26.6,
       "p_planned": 11.8,
-      "triggered_at": "2026-12-02T13:21:13+03:00",
-      "updated_at": "2026-12-02T13:21:13+03:00",
-      "closed_at": "2026-12-02T13:21:13+03:00",
+      "triggered_at": "2026-12-03T00:14:55+03:00",
+      "updated_at": "2026-12-03T00:14:55+03:00",
+      "closed_at": "2026-12-03T00:14:55+03:00",
       "owner_role": "nursing",
       "acked": null,
       "cause_ar": "نداء حريق S001 · 6 مصابين",
       "cause_en": "Call S001 · Fire · 6 injured",
       "history": [
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 26.6,
           "status": "new"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 11.8,
           "status": "closed"
         }
@@ -2616,7 +2616,7 @@
       "p_short": 11.8,
       "threshold": 25,
       "to": "nursing",
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "at_clock": "09:30",
       "cause": "S001",
       "acked_at": null,
@@ -2635,8 +2635,8 @@
       "p_now": 50,
       "p_prev": 53.8,
       "p_planned": 50,
-      "triggered_at": "2026-12-02T13:21:13+03:00",
-      "updated_at": "2026-12-02T13:21:13+03:00",
+      "triggered_at": "2026-12-03T00:14:55+03:00",
+      "updated_at": "2026-12-03T00:14:55+03:00",
       "closed_at": null,
       "owner_role": "nursing",
       "acked": null,
@@ -2644,27 +2644,27 @@
       "cause_en": "The opening forecast",
       "history": [
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 30.4,
           "status": "new"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 37.6,
           "status": "rising"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 58,
           "status": "rising"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 53.8,
           "status": "falling"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 50,
           "status": "falling"
         }
@@ -2675,7 +2675,7 @@
       "p_short": 50,
       "threshold": 40,
       "to": "nursing",
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "at_clock": "09:30",
       "cause": null,
       "acked_at": null,
@@ -2694,8 +2694,8 @@
       "p_now": 50.4,
       "p_prev": 54.1,
       "p_planned": 50.4,
-      "triggered_at": "2026-12-02T13:21:13+03:00",
-      "updated_at": "2026-12-02T13:21:13+03:00",
+      "triggered_at": "2026-12-03T00:14:55+03:00",
+      "updated_at": "2026-12-03T00:14:55+03:00",
       "closed_at": null,
       "owner_role": "nursing",
       "acked": null,
@@ -2703,27 +2703,27 @@
       "cause_en": "The opening forecast",
       "history": [
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 28.9,
           "status": "new"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 38.3,
           "status": "rising"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 61.6,
           "status": "rising"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 54.1,
           "status": "falling"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 50.4,
           "status": "falling"
         }
@@ -2734,7 +2734,7 @@
       "p_short": 50.4,
       "threshold": 40,
       "to": "nursing",
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "at_clock": "09:30",
       "cause": null,
       "acked_at": null,
@@ -2753,8 +2753,8 @@
       "p_now": 49.9,
       "p_prev": 56.6,
       "p_planned": 49.9,
-      "triggered_at": "2026-12-02T13:21:13+03:00",
-      "updated_at": "2026-12-02T13:21:13+03:00",
+      "triggered_at": "2026-12-03T00:14:55+03:00",
+      "updated_at": "2026-12-03T00:14:55+03:00",
       "closed_at": null,
       "owner_role": "nursing",
       "acked": null,
@@ -2762,27 +2762,27 @@
       "cause_en": "The opening forecast",
       "history": [
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 25.8,
           "status": "new"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 36.6,
           "status": "rising"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 66.6,
           "status": "rising"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 56.6,
           "status": "falling"
         },
         {
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "p": 49.9,
           "status": "falling"
         }
@@ -2793,7 +2793,7 @@
       "p_short": 49.9,
       "threshold": 40,
       "to": "nursing",
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "at_clock": "09:30",
       "cause": null,
       "acked_at": null,
@@ -2937,7 +2937,7 @@
   "signals": [
     {
       "id": "S001",
-      "received_at": "2026-12-02T13:21:13+03:00",
+      "received_at": "2026-12-03T00:14:55+03:00",
       "counts": {
         "red": 2,
         "yellow": 3,
@@ -2949,7 +2949,7 @@
       "acks_aa": 6,
       "arrived": null,
       "status": "active",
-      "ack_at": "2026-12-02T13:21:13+03:00",
+      "ack_at": "2026-12-03T00:14:55+03:00",
       "replaces": null,
       "replaced_by": null,
       "cancelled_at": null
@@ -3078,7 +3078,7 @@
   "census_updates": [
     {
       "id": "C001",
-      "received_at": "2026-12-02T13:21:13+03:00",
+      "received_at": "2026-12-03T00:14:55+03:00",
       "admitted": 1,
       "discharged": 2,
       "total": 3,
@@ -3088,7 +3088,7 @@
   "or_lists": [
     {
       "id": "L001",
-      "received_at": "2026-12-02T13:21:13+03:00",
+      "received_at": "2026-12-03T00:14:55+03:00",
       "total": 4,
       "acks_aa": 4,
       "cancelled": null,
@@ -3383,7 +3383,7 @@
         "self": false,
         "note_ar": null,
         "note_en": null,
-        "travel_min": 12,
+        "travel_min": 3,
         "capacity": 12,
         "census_now": 10,
         "kind": "assumption",
@@ -3439,7 +3439,7 @@
           {
             "key": "travel_min",
             "label_ar": "مدة النقل من هذه العناية (دقيقة)",
-            "value": 12
+            "value": 3
           },
           {
             "key": "capacity",
@@ -3495,7 +3495,7 @@
         "self": false,
         "note_ar": null,
         "note_en": null,
-        "travel_min": 18,
+        "travel_min": 10,
         "capacity": 24,
         "census_now": 16,
         "kind": "assumption",
@@ -3551,7 +3551,7 @@
           {
             "key": "travel_min",
             "label_ar": "مدة النقل من هذه العناية (دقيقة)",
-            "value": 18
+            "value": 10
           },
           {
             "key": "capacity",
@@ -3607,7 +3607,7 @@
         "self": false,
         "note_ar": null,
         "note_en": null,
-        "travel_min": 25,
+        "travel_min": 10,
         "capacity": 10,
         "census_now": 8,
         "kind": "assumption",
@@ -3663,7 +3663,7 @@
           {
             "key": "travel_min",
             "label_ar": "مدة النقل من هذه العناية (دقيقة)",
-            "value": 25
+            "value": 10
           },
           {
             "key": "capacity",
@@ -3719,7 +3719,7 @@
         "self": false,
         "note_ar": null,
         "note_en": null,
-        "travel_min": 35,
+        "travel_min": 16,
         "capacity": 16,
         "census_now": 11,
         "kind": "assumption",
@@ -3775,7 +3775,7 @@
           {
             "key": "travel_min",
             "label_ar": "مدة النقل من هذه العناية (دقيقة)",
-            "value": 35
+            "value": 16
           },
           {
             "key": "capacity",
@@ -3831,7 +3831,7 @@
         "self": false,
         "note_ar": null,
         "note_en": null,
-        "travel_min": 48,
+        "travel_min": 17,
         "capacity": 8,
         "census_now": 5,
         "kind": "assumption",
@@ -3887,7 +3887,7 @@
           {
             "key": "travel_min",
             "label_ar": "مدة النقل من هذه العناية (دقيقة)",
-            "value": 48
+            "value": 17
           },
           {
             "key": "capacity",
@@ -3949,37 +3949,37 @@
       "to_name_ar": "مستشفى ج",
       "to_name_en": "Hospital C",
       "count": 1,
-      "travel_min": 18,
-      "reason_ar": "لا سرير فارغًا مع ممرض في هذه العناية بعد 24 ساعة (0)، ولدى مستشفى ج مكان الآن (7) وبعد 24 ساعة (5)، ويبعد 18 دقيقة.",
-      "reason_en": "This ICU has no free staffed bed in 24 hours (0), and Hospital C has room now (7) and in 24 hours (5), 18 minutes away.",
+      "travel_min": 10,
+      "reason_ar": "لا سرير فارغًا مع ممرض في هذه العناية بعد 24 ساعة (0)، ولدى مستشفى ج مكان الآن (7) وبعد 24 ساعة (5)، ويبعد 10 دقائق.",
+      "reason_en": "This ICU has no free staffed bed in 24 hours (0), and Hospital C has room now (7) and in 24 hours (5), 10 minutes away.",
       "horizon": "h24",
       "status": "approved",
-      "decided_at": "2026-12-02T13:21:13+03:00",
+      "decided_at": "2026-12-03T00:14:55+03:00",
       "stage": "departed",
       "history": [
         {
           "stage": "proposed",
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "role": null
         },
         {
           "stage": "awaiting_receiver",
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "role": "beds"
         },
         {
           "stage": "accepted",
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "role": "beds"
         },
         {
           "stage": "awaiting_transport",
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "role": "beds"
         },
         {
           "stage": "departed",
-          "at": "2026-12-02T13:21:13+03:00",
+          "at": "2026-12-03T00:14:55+03:00",
           "role": "beds"
         }
       ],
@@ -4255,7 +4255,7 @@
       "ack": "AA",
       "counted": true,
       "duplicate": false,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "signal_id": null,
       "batch_id": "C001",
       "op_type": null,
@@ -4263,7 +4263,7 @@
       "index": 3,
       "total": 3,
       "reason_ar": null,
-      "raw": "MSH|^~\\&|HAKEEM-SIM|EHS-SIM|TEBYAN|ICU-DEMO|20261202132113||ADT^A03^ADT_A03|C001-3|P|2.5\rEVN|A03|20261202132113\rPV1|1|I|ICU\rZCN|C001|3/3|DISCHARGE"
+      "raw": "MSH|^~\\&|HAKEEM-SIM|EHS-SIM|TEBYAN|ICU-DEMO|20261203001455||ADT^A03^ADT_A03|C001-3|P|2.5\rEVN|A03|20261203001455\rPV1|1|I|ICU\rZCN|C001|3/3|DISCHARGE"
     },
     {
       "control_id": "C001-2",
@@ -4273,7 +4273,7 @@
       "ack": "AA",
       "counted": true,
       "duplicate": false,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "signal_id": null,
       "batch_id": "C001",
       "op_type": null,
@@ -4281,7 +4281,7 @@
       "index": 2,
       "total": 3,
       "reason_ar": null,
-      "raw": "MSH|^~\\&|HAKEEM-SIM|EHS-SIM|TEBYAN|ICU-DEMO|20261202132113||ADT^A03^ADT_A03|C001-2|P|2.5\rEVN|A03|20261202132113\rPV1|1|I|ICU\rZCN|C001|2/3|DISCHARGE"
+      "raw": "MSH|^~\\&|HAKEEM-SIM|EHS-SIM|TEBYAN|ICU-DEMO|20261203001455||ADT^A03^ADT_A03|C001-2|P|2.5\rEVN|A03|20261203001455\rPV1|1|I|ICU\rZCN|C001|2/3|DISCHARGE"
     },
     {
       "control_id": "C001-1",
@@ -4291,7 +4291,7 @@
       "ack": "AA",
       "counted": true,
       "duplicate": false,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "signal_id": null,
       "batch_id": "C001",
       "op_type": null,
@@ -4299,7 +4299,7 @@
       "index": 1,
       "total": 3,
       "reason_ar": null,
-      "raw": "MSH|^~\\&|HAKEEM-SIM|EHS-SIM|TEBYAN|ICU-DEMO|20261202132113||ADT^A01^ADT_A01|C001-1|P|2.5\rEVN|A01|20261202132113\rPV1|1|I|ICU\rZCN|C001|1/3|ADMIT"
+      "raw": "MSH|^~\\&|HAKEEM-SIM|EHS-SIM|TEBYAN|ICU-DEMO|20261203001455||ADT^A01^ADT_A01|C001-1|P|2.5\rEVN|A01|20261203001455\rPV1|1|I|ICU\rZCN|C001|1/3|ADMIT"
     },
     {
       "control_id": "L001-4",
@@ -4309,7 +4309,7 @@
       "ack": "AA",
       "counted": true,
       "duplicate": false,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "signal_id": null,
       "batch_id": "L001",
       "op_type": "NEURO",
@@ -4317,7 +4317,7 @@
       "index": 4,
       "total": 4,
       "reason_ar": null,
-      "raw": "MSH|^~\\&|HAKEEM-SIM|EHS-SIM|TEBYAN|ICU-DEMO|20261202132113||SIU^S12^SIU_S12|L001-4|P|2.5\rZOR|L001|4/4|NEURO|202611271100|180"
+      "raw": "MSH|^~\\&|HAKEEM-SIM|EHS-SIM|TEBYAN|ICU-DEMO|20261203001455||SIU^S12^SIU_S12|L001-4|P|2.5\rZOR|L001|4/4|NEURO|202611271100|180"
     },
     {
       "control_id": "L001-3",
@@ -4327,7 +4327,7 @@
       "ack": "AA",
       "counted": true,
       "duplicate": false,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "signal_id": null,
       "batch_id": "L001",
       "op_type": "CARDIAC",
@@ -4335,7 +4335,7 @@
       "index": 3,
       "total": 4,
       "reason_ar": null,
-      "raw": "MSH|^~\\&|HAKEEM-SIM|EHS-SIM|TEBYAN|ICU-DEMO|20261202132113||SIU^S12^SIU_S12|L001-3|P|2.5\rZOR|L001|3/4|CARDIAC|202611271000|240"
+      "raw": "MSH|^~\\&|HAKEEM-SIM|EHS-SIM|TEBYAN|ICU-DEMO|20261203001455||SIU^S12^SIU_S12|L001-3|P|2.5\rZOR|L001|3/4|CARDIAC|202611271000|240"
     },
     {
       "control_id": "L001-2",
@@ -4345,7 +4345,7 @@
       "ack": "AA",
       "counted": true,
       "duplicate": false,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "signal_id": null,
       "batch_id": "L001",
       "op_type": "NEURO",
@@ -4353,7 +4353,7 @@
       "index": 2,
       "total": 4,
       "reason_ar": null,
-      "raw": "MSH|^~\\&|HAKEEM-SIM|EHS-SIM|TEBYAN|ICU-DEMO|20261202132113||SIU^S12^SIU_S12|L001-2|P|2.5\rZOR|L001|2/4|NEURO|202611270830|180"
+      "raw": "MSH|^~\\&|HAKEEM-SIM|EHS-SIM|TEBYAN|ICU-DEMO|20261203001455||SIU^S12^SIU_S12|L001-2|P|2.5\rZOR|L001|2/4|NEURO|202611270830|180"
     },
     {
       "control_id": "L001-1",
@@ -4363,7 +4363,7 @@
       "ack": "AA",
       "counted": true,
       "duplicate": false,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "signal_id": null,
       "batch_id": "L001",
       "op_type": "CARDIAC",
@@ -4371,7 +4371,7 @@
       "index": 1,
       "total": 4,
       "reason_ar": null,
-      "raw": "MSH|^~\\&|HAKEEM-SIM|EHS-SIM|TEBYAN|ICU-DEMO|20261202132113||SIU^S12^SIU_S12|L001-1|P|2.5\rZOR|L001|1/4|CARDIAC|202611270800|240"
+      "raw": "MSH|^~\\&|HAKEEM-SIM|EHS-SIM|TEBYAN|ICU-DEMO|20261203001455||SIU^S12^SIU_S12|L001-1|P|2.5\rZOR|L001|1/4|CARDIAC|202611270800|240"
     },
     {
       "control_id": "S001-6",
@@ -4381,7 +4381,7 @@
       "ack": "AA",
       "counted": true,
       "duplicate": false,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "signal_id": "S001",
       "batch_id": null,
       "op_type": null,
@@ -4389,7 +4389,7 @@
       "index": 6,
       "total": 6,
       "reason_ar": null,
-      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261202132113||ADT^A14^ADT_A05|S001-6|P|2.5\rEVN|A14|20261202132113\rPV1|1|E|ICU\rZPA|S001|6/6|GREEN|FIRE|30"
+      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261203001455||ADT^A14^ADT_A05|S001-6|P|2.5\rEVN|A14|20261203001455\rPV1|1|E|ICU\rZPA|S001|6/6|GREEN|FIRE|30"
     },
     {
       "control_id": "S001-5",
@@ -4399,7 +4399,7 @@
       "ack": "AA",
       "counted": true,
       "duplicate": false,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "signal_id": "S001",
       "batch_id": null,
       "op_type": null,
@@ -4407,7 +4407,7 @@
       "index": 5,
       "total": 6,
       "reason_ar": null,
-      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261202132113||ADT^A14^ADT_A05|S001-5|P|2.5\rEVN|A14|20261202132113\rPV1|1|E|ICU\rZPA|S001|5/6|YELLOW|FIRE|30"
+      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261203001455||ADT^A14^ADT_A05|S001-5|P|2.5\rEVN|A14|20261203001455\rPV1|1|E|ICU\rZPA|S001|5/6|YELLOW|FIRE|30"
     },
     {
       "control_id": "S001-4",
@@ -4417,7 +4417,7 @@
       "ack": "AA",
       "counted": true,
       "duplicate": false,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "signal_id": "S001",
       "batch_id": null,
       "op_type": null,
@@ -4425,7 +4425,7 @@
       "index": 4,
       "total": 6,
       "reason_ar": null,
-      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261202132113||ADT^A14^ADT_A05|S001-4|P|2.5\rEVN|A14|20261202132113\rPV1|1|E|ICU\rZPA|S001|4/6|YELLOW|FIRE|30"
+      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261203001455||ADT^A14^ADT_A05|S001-4|P|2.5\rEVN|A14|20261203001455\rPV1|1|E|ICU\rZPA|S001|4/6|YELLOW|FIRE|30"
     },
     {
       "control_id": "S001-3",
@@ -4435,7 +4435,7 @@
       "ack": "AA",
       "counted": true,
       "duplicate": false,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "signal_id": "S001",
       "batch_id": null,
       "op_type": null,
@@ -4443,7 +4443,7 @@
       "index": 3,
       "total": 6,
       "reason_ar": null,
-      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261202132113||ADT^A14^ADT_A05|S001-3|P|2.5\rEVN|A14|20261202132113\rPV1|1|E|ICU\rZPA|S001|3/6|YELLOW|FIRE|30"
+      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261203001455||ADT^A14^ADT_A05|S001-3|P|2.5\rEVN|A14|20261203001455\rPV1|1|E|ICU\rZPA|S001|3/6|YELLOW|FIRE|30"
     },
     {
       "control_id": "S001-2",
@@ -4453,7 +4453,7 @@
       "ack": "AA",
       "counted": true,
       "duplicate": false,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "signal_id": "S001",
       "batch_id": null,
       "op_type": null,
@@ -4461,7 +4461,7 @@
       "index": 2,
       "total": 6,
       "reason_ar": null,
-      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261202132113||ADT^A14^ADT_A05|S001-2|P|2.5\rEVN|A14|20261202132113\rPV1|1|E|ICU\rZPA|S001|2/6|RED|FIRE|30"
+      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261203001455||ADT^A14^ADT_A05|S001-2|P|2.5\rEVN|A14|20261203001455\rPV1|1|E|ICU\rZPA|S001|2/6|RED|FIRE|30"
     },
     {
       "control_id": "S001-1",
@@ -4471,7 +4471,7 @@
       "ack": "AA",
       "counted": true,
       "duplicate": false,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "signal_id": "S001",
       "batch_id": null,
       "op_type": null,
@@ -4479,7 +4479,7 @@
       "index": 1,
       "total": 6,
       "reason_ar": null,
-      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261202132113||ADT^A14^ADT_A05|S001-1|P|2.5\rEVN|A14|20261202132113\rPV1|1|E|ICU\rZPA|S001|1/6|RED|FIRE|30"
+      "raw": "MSH|^~\\&|EMS-SIM|CIVIL-DEFENCE-SIM|TEBYAN|ICU-DEMO|20261203001455||ADT^A14^ADT_A05|S001-1|P|2.5\rEVN|A14|20261203001455\rPV1|1|E|ICU\rZPA|S001|1/6|RED|FIRE|30"
     }
   ],
   "choices": {
@@ -4549,7 +4549,7 @@
   "log_recent": [
     {
       "seq": 45,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "census",
@@ -4561,7 +4561,7 @@
     },
     {
       "seq": 44,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "forecast",
@@ -4578,7 +4578,7 @@
     },
     {
       "seq": 43,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "hl7",
@@ -4593,7 +4593,7 @@
     },
     {
       "seq": 42,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "hl7",
@@ -4608,7 +4608,7 @@
     },
     {
       "seq": 41,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "hl7",
@@ -4623,7 +4623,7 @@
     },
     {
       "seq": 40,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "forecast",
@@ -4640,7 +4640,7 @@
     },
     {
       "seq": 39,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "alert_close",
@@ -4651,7 +4651,7 @@
     },
     {
       "seq": 38,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "alert_close",
@@ -4662,7 +4662,7 @@
     },
     {
       "seq": 37,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "transfer_stage",
@@ -4673,7 +4673,7 @@
     },
     {
       "seq": 36,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "transfer_stage",
@@ -4684,7 +4684,7 @@
     },
     {
       "seq": 35,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "transfer_stage",
@@ -4695,7 +4695,7 @@
     },
     {
       "seq": 34,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "transfer",
@@ -4707,7 +4707,7 @@
     },
     {
       "seq": 33,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "orlist",
@@ -4718,7 +4718,7 @@
     },
     {
       "seq": 32,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "forecast",
@@ -4735,7 +4735,7 @@
     },
     {
       "seq": 31,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "alert",
@@ -4749,7 +4749,7 @@
     },
     {
       "seq": 30,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "alert",
@@ -4763,7 +4763,7 @@
     },
     {
       "seq": 29,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "alert",
@@ -4777,7 +4777,7 @@
     },
     {
       "seq": 28,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "alert",
@@ -4791,7 +4791,7 @@
     },
     {
       "seq": 27,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "alert",
@@ -4805,7 +4805,7 @@
     },
     {
       "seq": 26,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "actor": "unauthenticated (SIMULATION)",
       "mode": "SIMULATION",
       "event": "alert",
@@ -4879,7 +4879,7 @@
   "audit": [
     {
       "seq": 45,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": "super",
       "hospital": "A",
       "event": "census",
@@ -4896,7 +4896,7 @@
     },
     {
       "seq": 44,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "forecast",
@@ -4918,7 +4918,7 @@
     },
     {
       "seq": 43,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "hl7",
@@ -4938,7 +4938,7 @@
     },
     {
       "seq": 42,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "hl7",
@@ -4958,7 +4958,7 @@
     },
     {
       "seq": 41,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "hl7",
@@ -4978,7 +4978,7 @@
     },
     {
       "seq": 40,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "forecast",
@@ -5000,7 +5000,7 @@
     },
     {
       "seq": 39,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert_close",
@@ -5016,7 +5016,7 @@
     },
     {
       "seq": 38,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert_close",
@@ -5032,7 +5032,7 @@
     },
     {
       "seq": 37,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": "beds",
       "hospital": "A",
       "event": "transfer_stage",
@@ -5048,7 +5048,7 @@
     },
     {
       "seq": 36,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": "beds",
       "hospital": "A",
       "event": "transfer_stage",
@@ -5064,7 +5064,7 @@
     },
     {
       "seq": 35,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": "beds",
       "hospital": "A",
       "event": "transfer_stage",
@@ -5080,7 +5080,7 @@
     },
     {
       "seq": 34,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": "beds",
       "hospital": "A",
       "event": "transfer",
@@ -5097,7 +5097,7 @@
     },
     {
       "seq": 33,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": "super",
       "hospital": "A",
       "event": "orlist",
@@ -5113,7 +5113,7 @@
     },
     {
       "seq": 32,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "forecast",
@@ -5135,7 +5135,7 @@
     },
     {
       "seq": 31,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5154,7 +5154,7 @@
     },
     {
       "seq": 30,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5173,7 +5173,7 @@
     },
     {
       "seq": 29,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5192,7 +5192,7 @@
     },
     {
       "seq": 28,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5211,7 +5211,7 @@
     },
     {
       "seq": 27,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5230,7 +5230,7 @@
     },
     {
       "seq": 26,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5249,7 +5249,7 @@
     },
     {
       "seq": 25,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "hl7",
@@ -5269,7 +5269,7 @@
     },
     {
       "seq": 24,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "hl7",
@@ -5289,7 +5289,7 @@
     },
     {
       "seq": 23,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "hl7",
@@ -5309,7 +5309,7 @@
     },
     {
       "seq": 22,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "hl7",
@@ -5329,7 +5329,7 @@
     },
     {
       "seq": 21,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": "ems",
       "hospital": "A",
       "event": "prealert",
@@ -5351,7 +5351,7 @@
     },
     {
       "seq": 20,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "forecast",
@@ -5373,7 +5373,7 @@
     },
     {
       "seq": 19,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5392,7 +5392,7 @@
     },
     {
       "seq": 18,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5411,7 +5411,7 @@
     },
     {
       "seq": 17,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5430,7 +5430,7 @@
     },
     {
       "seq": 16,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "hl7",
@@ -5450,7 +5450,7 @@
     },
     {
       "seq": 15,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "hl7",
@@ -5470,7 +5470,7 @@
     },
     {
       "seq": 14,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "hl7",
@@ -5490,7 +5490,7 @@
     },
     {
       "seq": 13,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "hl7",
@@ -5510,7 +5510,7 @@
     },
     {
       "seq": 12,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "hl7",
@@ -5530,7 +5530,7 @@
     },
     {
       "seq": 11,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "hl7",
@@ -5550,7 +5550,7 @@
     },
     {
       "seq": 10,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "forecast",
@@ -5572,7 +5572,7 @@
     },
     {
       "seq": 9,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5591,7 +5591,7 @@
     },
     {
       "seq": 8,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5610,7 +5610,7 @@
     },
     {
       "seq": 7,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5629,7 +5629,7 @@
     },
     {
       "seq": 6,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "reset",
@@ -5641,7 +5641,7 @@
     },
     {
       "seq": 5,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "forecast",
@@ -5663,7 +5663,7 @@
     },
     {
       "seq": 4,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5682,7 +5682,7 @@
     },
     {
       "seq": 3,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5701,7 +5701,7 @@
     },
     {
       "seq": 2,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": "A",
       "event": "alert",
@@ -5720,7 +5720,7 @@
     },
     {
       "seq": 1,
-      "at": "2026-12-02T13:21:13+03:00",
+      "at": "2026-12-03T00:14:55+03:00",
       "role": null,
       "hospital": null,
       "event": "server_start",
@@ -5738,23 +5738,23 @@
     },
     "data": {
       "fresh": true,
-      "data_at": "2026-12-02T13:21:13+03:00",
+      "data_at": "2026-12-03T00:14:55+03:00",
       "feed_connected": true
     },
     "engine": {
       "ok": true,
       "ms": 15,
       "futures": 2000,
-      "run_at": "2026-12-02T13:21:13+03:00"
+      "run_at": "2026-12-03T00:14:55+03:00"
     },
     "app_version": "0.1.0",
-    "model_version": "appendix-a.838d2878",
+    "model_version": "appendix-a.e518de8f",
     "last_check": {
-      "at": "2026-12-02T12:30:39+03:00",
-      "build_id": "20261202-1230-fix-s2",
-      "tests": 150,
-      "pass": 142,
-      "fail": 8,
+      "at": "2026-12-02T23:48:26+03:00",
+      "build_id": "20261202-2348-roles",
+      "tests": 186,
+      "pass": 186,
+      "fail": 0,
       "report": "test-report.txt"
     }
   },
@@ -5782,13 +5782,13 @@
       "data": {
         "kind": "live",
         "fresh": true,
-        "data_at": "2026-12-02T13:21:13+03:00"
+        "data_at": "2026-12-03T00:14:55+03:00"
       },
       "integration": {
         "status": "connected",
         "status_ar": "متصل · HL7 عبر MLLP (محاكاة)",
         "status_en": "Connected · HL7 over MLLP (simulation)",
-        "message_at": "2026-12-02T13:21:13+03:00"
+        "message_at": "2026-12-03T00:14:55+03:00"
       }
     },
     {
